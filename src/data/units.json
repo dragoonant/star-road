@@ -1,0 +1,58 @@
+[
+  { "id": "ishara", "name": "Ishara Venn", "element": "ember", "rarity": "SSR", "role": "attacker", "hp": 7800, "atk": 23000, "def": 10, "spd": 100,
+    "skills": [
+      { "id": "ishara.kindle", "name": "Kindle", "kind": "instant", "cooldownSec": 20, "target": "self", "effects": [ { "type": "status", "kind": "atkUp", "mag": 0.4, "durationSec": 12 } ] },
+      { "id": "ishara.flurry", "name": "Cinder Flurry", "kind": "strike", "cooldownSec": 10, "target": "enemy", "effects": [ { "type": "damage", "mult": 0.9, "hits": 4 } ] },
+      { "id": "ishara.brand", "name": "Brand", "kind": "instant", "cooldownSec": 18, "target": "enemy", "effects": [ { "type": "status", "kind": "burn", "mag": 1, "durationSec": 15, "accuracy": 0.9 } ] }
+    ],
+    "zenith": { "name": "Meridian Flame", "mult": 4.5, "effects": [ { "type": "status", "kind": "burn", "mag": 1, "durationSec": 10, "accuracy": 1.0 } ] } },
+  { "id": "dob", "name": "Dob the Lampwright", "element": "ember", "rarity": "R", "role": "support", "hp": 7000, "atk": 15000, "def": 10, "spd": 105,
+    "skills": [
+      { "id": "dob.wick", "name": "Trim the Wick", "kind": "instant", "cooldownSec": 20, "target": "party", "effects": [ { "type": "status", "kind": "doubleUp", "mag": 0.25, "durationSec": 12 } ] },
+      { "id": "dob.hands", "name": "Warm Hands", "kind": "instant", "cooldownSec": 16, "target": "ally", "effects": [ { "type": "heal", "pct": 0.2 } ] },
+      { "id": "dob.lamp", "name": "Pass the Lamp", "kind": "instant", "cooldownSec": 25, "target": "ally", "effects": [ { "type": "barGain", "amount": 25 } ] }
+    ],
+    "zenith": { "name": "Lantern Toss", "mult": 3.5, "effects": [ { "type": "status", "kind": "regen", "mag": 0.03, "durationSec": 8, "to": "party" } ] } },
+  { "id": "maelis", "name": "Maelis Orrow", "element": "tide", "rarity": "SR", "role": "healer", "hp": 8200, "atk": 16000, "def": 10, "spd": 100,
+    "skills": [
+      { "id": "maelis.lowtide", "name": "Low Tide", "kind": "instant", "cooldownSec": 18, "target": "party", "effects": [ { "type": "heal", "pct": 0.25 } ] },
+      { "id": "maelis.rinse", "name": "Rinse", "kind": "instant", "cooldownSec": 14, "target": "party", "effects": [ { "type": "cleanse" } ] },
+      { "id": "maelis.rain", "name": "Slow Rain", "kind": "instant", "cooldownSec": 24, "target": "party", "effects": [ { "type": "status", "kind": "regen", "mag": 0.04, "durationSec": 10 } ] }
+    ],
+    "zenith": { "name": "Spring Tide", "mult": 3.5, "effects": [ { "type": "heal", "pct": 0.15, "to": "party" } ] } },
+  { "id": "junia", "name": "Junia Marrow", "element": "tide", "rarity": "SR", "role": "attacker", "hp": 7600, "atk": 20000, "def": 10, "spd": 110,
+    "skills": [
+      { "id": "junia.undertow", "name": "Undertow", "kind": "instant", "cooldownSec": 16, "target": "enemy", "effects": [ { "type": "status", "kind": "slow", "mag": 0.25, "durationSec": 12, "accuracy": 0.85 } ] },
+      { "id": "junia.riptide", "name": "Riptide", "kind": "strike", "cooldownSec": 9, "target": "enemy", "effects": [ { "type": "damage", "mult": 2.6, "bonusVsStatus": { "kind": "slow", "mult": 1.5 } } ] },
+      { "id": "junia.current", "name": "Quick Current", "kind": "instant", "cooldownSec": 22, "target": "self", "effects": [ { "type": "status", "kind": "haste", "mag": 0.4, "durationSec": 10 } ] }
+    ],
+    "zenith": { "name": "Breakwater", "mult": 4.2 } },
+  { "id": "oren", "name": "Oren Halvecht", "element": "stone", "rarity": "SR", "role": "defender", "hp": 11000, "atk": 15000, "def": 14, "spd": 90,
+    "skills": [
+      { "id": "oren.stand", "name": "Stand Fast", "kind": "instant", "cooldownSec": 20, "target": "self", "effects": [ { "type": "status", "kind": "taunt", "mag": 1, "durationSec": 10 }, { "type": "shield", "flat": 3000, "durationSec": 10 } ] },
+      { "id": "oren.hymn", "name": "Bulwark Hymn", "kind": "instant", "cooldownSec": 22, "target": "party", "effects": [ { "type": "status", "kind": "defUp", "mag": 0.4, "durationSec": 12 } ] },
+      { "id": "oren.pin", "name": "Hammer the Pin", "kind": "instant", "cooldownSec": 26, "target": "enemy", "effects": [ { "type": "stall", "pips": 1 } ] }
+    ],
+    "zenith": { "name": "Cairnfall", "mult": 3.8, "effects": [ { "type": "shield", "flat": 2000, "durationSec": 10, "to": "self" } ] } },
+  { "id": "kestrel", "name": "Kestrel Dain", "element": "gale", "rarity": "SSR", "role": "debuffer", "hp": 7200, "atk": 21000, "def": 10, "spd": 125,
+    "skills": [
+      { "id": "kestrel.hamstring", "name": "Hamstring", "kind": "instant", "cooldownSec": 16, "target": "enemy", "effects": [ { "type": "status", "kind": "defDown", "mag": 0.25, "durationSec": 15, "accuracy": 0.85 } ] },
+      { "id": "kestrel.dust", "name": "Dust in the Eyes", "kind": "instant", "cooldownSec": 20, "target": "enemy", "effects": [ { "type": "status", "kind": "blind", "mag": 1, "durationSec": 10, "accuracy": 0.8 }, { "type": "dispel" } ] },
+      { "id": "kestrel.storm", "name": "Feather Storm", "kind": "strike", "cooldownSec": 11, "target": "enemy", "effects": [ { "type": "damage", "mult": 0.45, "hits": 8 } ] }
+    ],
+    "zenith": { "name": "Stoop", "mult": 4.0, "effects": [ { "type": "status", "kind": "tripleUp", "mag": 0.3, "durationSec": 8, "to": "self" } ] } },
+  { "id": "aurelle", "name": "Sister Aurelle", "element": "dawn", "rarity": "SSR", "role": "buffer", "hp": 8000, "atk": 18000, "def": 10, "spd": 100,
+    "skills": [
+      { "id": "aurelle.office", "name": "Morning Office", "kind": "instant", "cooldownSec": 22, "target": "party", "effects": [ { "type": "status", "kind": "atkUp", "mag": 0.25, "durationSec": 14 } ] },
+      { "id": "aurelle.lauds", "name": "Lauds", "kind": "instant", "cooldownSec": 28, "target": "party", "effects": [ { "type": "barGain", "amount": 15 } ] },
+      { "id": "aurelle.vigil", "name": "Vigil", "kind": "instant", "cooldownSec": 90, "target": "party", "effects": [ { "type": "revive", "pct": 0.4 } ] }
+    ],
+    "zenith": { "name": "First Light", "mult": 3.8, "effects": [ { "type": "status", "kind": "critUp", "mag": 0.15, "durationSec": 10, "to": "party" } ] } },
+  { "id": "vesk", "name": "Vesk", "element": "dusk", "rarity": "SR", "role": "attacker", "hp": 8500, "atk": 22000, "def": 9, "spd": 100,
+    "skills": [
+      { "id": "vesk.price", "name": "Blood Price", "kind": "strike", "cooldownSec": 12, "target": "enemy", "effects": [ { "type": "hpCost", "pct": 0.15 }, { "type": "damage", "mult": 5.0 } ] },
+      { "id": "vesk.venom", "name": "Venom Draught", "kind": "instant", "cooldownSec": 18, "target": "enemy", "effects": [ { "type": "status", "kind": "poison", "mag": 1, "durationSec": 15, "accuracy": 0.85 } ] },
+      { "id": "vesk.cornered", "name": "Cornered", "kind": "instant", "cooldownSec": 24, "target": "self", "effects": [ { "type": "status", "kind": "atkUp", "id": "vesk.cornered", "mag": 0.5, "durationSec": 10, "bracket": "unique" } ] }
+    ],
+    "zenith": { "name": "Dusk Unending", "mult": 4.6 } }
+]

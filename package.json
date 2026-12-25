@@ -13,10 +13,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:data": "tsx tools/validate-data.ts",
-    "gate": "npm run typecheck && npm test && npm run validate:data && npm run build"
+    "gate": "npm run typecheck && npm test && npm run validate:data && npm run sim -- --games 20 && npm run build",
+    "sim": "tsx tools/sim.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",

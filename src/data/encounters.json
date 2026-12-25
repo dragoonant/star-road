@@ -1,0 +1,7 @@
+[
+  { "id": "quest-jackals", "name": "Glass on the Road", "kind": "quest", "enemies": ["jackal", "jackal"] },
+  { "id": "quest-tortoise", "name": "The Slag Ford", "kind": "quest", "enemies": ["tortoise", "moth"] },
+  { "id": "quest-mixed", "name": "Three Lights Out", "kind": "quest", "enemies": ["jackal", "tortoise", "moth"] },
+  { "id": "raid-vhal", "name": "Vhal, the Unstrung Lyre", "kind": "raid", "enemies": ["vhal"] },
+  { "id": "practice", "name": "Practice Post", "kind": "quest", "enemies": ["post"] }
+]

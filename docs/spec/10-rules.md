@@ -182,6 +182,14 @@ The battle screen is designed portrait-first at 390 x 844 and fills any window (
 - RULING: R-4 | ZEN-4 | A holding member with a full bar does not attack while it waits | Holding must cost something (lost attacks, more hits taken) or a full chain is always correct | provisional
 - RULING: R-5 | TIME-2 | Focus slow-down lives in the client, not the sim | The sim stays a pure fixed-step function and replays do not depend on how long the player looked at a menu | provisional
 - RULING: R-6 | TIME-3 | Every battle has a time limit that ends in defeat | Gives INV-5 a hard stop and real danger (rule 40) against bosses that out-heal a weak party | provisional
+- RULING: R-7 | STS-2 | Debuff resistance is keyed by status kind and grows each time that kind lands | One rule covers every debuff; a boss resists what is used on it most | provisional
+- RULING: R-8 | STS-4 | Blind on an enemy can make its attacks and script skills miss, never its telegraphed specials | A special is answered by cancelling it (OMN-3), not by a coin flip | provisional
+- RULING: R-9 | ZEN-1, MOD-6 | Zenith bar gain on taking damage and mode gauge movement come from hits only, not from damage-over-time pulses | Pulses would fill bars and drain gauges with no decision behind them | provisional
+- RULING: R-10 | ENM-3 | A special forced by an HP trigger leaves pips and the action gauge unchanged | The forced special is extra pressure, not a replacement for the next Omen | provisional
+- RULING: R-11 | OMN-4, KO-2, RAID-3 | Stagger, swap-in and takeover delays are counted in whole ticks from the tick after the event | Keeps every stated duration exact at 20 Hz | provisional
+- RULING: R-12 | AIB-3 | An AI party never spends a strike while one of its Zenith bars is full | The strike would spend the action the Zenith needs (ACT-1) and break its own chain | provisional
+- RULING: R-13 | ENM-2 | The string-wisp summons of the raid boss's second phase are deferred to M3; the phase uses a stat change and a forced special for now | Summoned enemies need target and area rules that M3 specifies | open
+- RULING: R-14 | ENM-2 | Enemy HP and attack in the slice data were set by the headless bot, not by the design doc's first numbers | At the first numbers the bot won every battle with no knock-outs (no danger) | provisional
 
 ## Sources
 [GAME-DESIGN.md](../GAME-DESIGN.md); [PLAN.md](../../PLAN.md) decisions D1 to D12 (owner, 2026-12-24); arcade-kb `rules.md`, `recipe.md` steps 2 to 4 and `templates/spec-10-rules.md` (read 2026-12-24).
