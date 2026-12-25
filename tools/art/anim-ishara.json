@@ -1,0 +1,70 @@
+{
+ "reference": "art/raw/sprites/ishara-1.png",
+ "lead": "The same character as in the reference image, with the identical face, short copper-red hair, dark brown skin, long charcoal coat with orange lining, copper shoulder plate, brown boots and the same single long pole weapon topped with a small flaming iron brazier bowl, the same compact proportions two head-heights tall with the head half of the total height, the same clean thin dark outline and soft-gradient anime coloring, strict side view facing right, the full figure in frame at the same size, isolated on a plain flat solid magenta background, no ground and no cast shadow, wordless and untitled. New pose:",
+ "anims": {
+  "idle": {
+   "fps": 5,
+   "loop": true,
+   "frames": [
+    "standing ready and relaxed, feet apart, the pole held upright in the right hand with its butt near the ground, left hand at her side",
+    "standing ready, knees very slightly bent, shoulders dropped a little as she breathes out, the pole held upright, the flame leaning left",
+    "standing ready, the pole held upright, her coat hem swaying a little to the left, the flame tall",
+    "standing ready, chest lifted a little as she breathes in, the pole held upright, the flame leaning right"
+   ]
+  },
+  "run": {
+   "fps": 10,
+   "loop": true,
+   "frames": [
+    "running to the right, the right leg stretched far forward with the heel touching down and the left leg stretched far back, body leaning forward, the pole carried level at her hip pointing forward, coat flying behind",
+    "running to the right, the right foot flat under the body with the knee bent taking her weight, the left leg folded behind, the pole carried level at her hip, coat flying behind",
+    "running to the right, both feet off the ground, the left knee driving up high in front and the right leg pushing off behind, the pole carried level at her hip, coat flying behind",
+    "running to the right, the left leg stretched far forward with the heel touching down and the right leg stretched far back, body leaning forward, the pole carried level at her hip, coat flying behind",
+    "running to the right, the left foot flat under the body with the knee bent taking her weight, the right leg folded behind, the pole carried level at her hip, coat flying behind",
+    "running to the right, both feet off the ground, the right knee driving up high in front and the left leg pushing off behind, the pole carried level at her hip, coat flying behind"
+   ]
+  },
+  "attack": {
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    "winding up for a strike, weight on the back foot, both hands gripping the pole and pulling it far back over her left shoulder with the brazier end behind her, eyes fixed forward",
+    "stepping forward with the right foot, the pole coming over her head in both hands with the brazier end high above, a short trail of flame behind the brazier",
+    "mid-swing, lunging forward, the pole sweeping down in front of her at a forty-five degree angle, a long curved arc of orange flame trailing from the brazier",
+    "the moment of impact, deep lunge with the right knee bent and the left leg straight behind, both arms fully stretched forward, the brazier end low in front of her with a bright burst of sparks and flame at its tip",
+    "follow-through after the swing, the brazier end past her front foot near the ground, a fading arc of flame behind it, her body twisted to the left",
+    "recovering, pulling the pole back up toward her body and straightening up, front foot drawing back, a few embers in the air"
+   ]
+  },
+  "cast": {
+   "fps": 8,
+   "loop": false,
+   "frames": [
+    "planting the butt of the pole on the ground in front of her with the right hand, the pole upright, left hand open and raised to chest height, head bowed in concentration",
+    "the pole planted upright, her left hand raised above her head with small orange sparks gathering around the palm, eyes closed, coat and hair lifting as if in an updraft",
+    "the pole planted upright, the brazier flame flaring into a tall bright pillar of fire, a ring of glowing orange embers circling her body, her left hand high, hair and coat blown upward",
+    "thrusting her open left hand forward to the right, a bright ball of fire with a spiral of embers leaving her palm, the pole held upright in the other hand, eyes wide and fierce",
+    "lowering her left arm, the pole upright, thin smoke and a few fading embers around her, a small calm flame in the brazier"
+   ]
+  },
+  "hit": {
+   "fps": 10,
+   "loop": false,
+   "frames": [
+    "struck from the right, her head and upper body snapping back to the left, eyes squeezed shut and mouth open in pain, the pole loose in one hand, a small white impact star in front of her chest",
+    "staggering backward to the left on her heels, body bent back, one arm flung out for balance, teeth gritted, the pole dragging",
+    "catching herself, crouched low with one hand on her knee, the pole planted on the ground for support, glaring forward"
+   ]
+  },
+  "fall": {
+   "fps": 6,
+   "loop": false,
+   "frames": [
+    "badly hurt, dropping to one knee, head hanging, holding herself up with the pole planted in front of her, the brazier flame very small",
+    "collapsing forward to the right, both knees on the ground, the pole slipping from her hands and falling, the flame nearly out",
+    "lying face down on the ground with her head to the right, arms limp, the pole lying on the ground beside her, the brazier dark with a thin wisp of smoke"
+   ]
+  }
+ },
+ "title": "Ishara Venn: animation direction (draft 1)"
+}
