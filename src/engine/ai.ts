@@ -54,7 +54,7 @@ export function decide(s: State, c: Content, pIdx: number, b: Behavior): Command
     if (has(m.effects, 'stun')) continue;
     let usedInstant = m.instantLock > 0;
     const skills = c.units[m.uid]?.skills ?? [];
-    for (let i = 0; i < skills.length; i++) {
+    for (let i = 0; i < Math.min(skills.length, m.cds.length); i++) {
       const sk = skills[i]!;
       if ((m.cds[i] ?? 0) > 0) continue;
       if (sk.kind === 'instant' && usedInstant) continue;

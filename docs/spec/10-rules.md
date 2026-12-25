@@ -27,6 +27,7 @@ Durations are written in seconds and converted once to ticks: `ticks = round(sec
 ## 2. Units (UNIT)
 - **UNIT-1** A unit has: `element`, `hp` / `maxHp`, `atk`, `def`, `spd`, an action gauge, a list of skills with cooldowns, timed effects, and (party members only) a Zenith bar and a Zenith.
 - **UNIT-2** A party has up to `party.frontline` [4] members in the front and up to `party.backline` [2] in the back. Only front members act, are targeted and gain bar.
+- **UNIT-4** A setup may carry per-pilgrim growth from outside the battle: HP and attack multipliers and the number of unlocked skills. The battle applies them once, when it is created; nothing else about a pilgrim changes.
 - **UNIT-3** Elements: Ember, Tide, Stone, Gale, Dawn, Dusk (ELM).
 
 ## 3. Action gauge (ATB)
@@ -44,6 +45,7 @@ Durations are written in seconds and converted once to ticks: `ticks = round(sec
 - **SKL-2** An **instant** skill resolves the moment it is commanded, costs no action gauge, and may be used whenever its owner is in the front, alive, not stunned, and its cooldown is 0. After any instant its owner cannot use another for `skill.instantLockSec` [0.3].
 - **SKL-3** A **strike** skill spends the owner's action: commanded while ready it resolves at once in place of the basic attack; commanded while not ready it is queued and resolves when the owner is next ready. A member holds at most `skill.queueSize` [1] queued strike; a new one replaces it.
 - **SKL-4** A cooldown starts when the skill resolves, not when it is queued. Cooldowns tick in battle time.
+- **SKL-6** A pilgrim uses its first `skill.baseSlots` [3] skills unless its setup unlocks more (UNIT-4); a locked skill cannot be commanded.
 - **SKL-5** Strike hits build the Zenith bar like attack hits (ZEN-2); instant skills do not unless they carry `barGain`.
 
 ## 6. Zenith (ZEN)
@@ -102,6 +104,7 @@ Durations are written in seconds and converted once to ticks: `ticks = round(sec
 ## 13. Enemies (ENM)
 - **ENM-1** An enemy acts when ready: a basic attack or a listed skill chosen by its data script (an ordered list of `when` conditions; first match wins), then it gains Omen pips (OMN-1).
 - **ENM-2** Enemy data: element, `maxHp`, `atk`, `def`, `spd`, pip count, mode gauge size (0 = no modes), debuff resistances, script, specials, triggers.
+- **ENM-5** A setup may scale every enemy of the battle, summoned ones included: HP and mode gauge by one factor, attack by another. Cancel thresholds are not scaled.
 - **ENM-4** A trigger may **summon** enemies. They join the same battle at the next free index with an empty action gauge, no pips and no damage history; they count for victory (END-1), for area actions and for targeting like any other enemy.
 - **ENM-3** **Triggers** fire once when HP first falls to or below a threshold: a forced special (cast starts at once, pips unchanged), a phase change (new script, element, stats multipliers), a cleanse of all its debuffs, or a mode change. Several thresholds crossed by one hit fire in order from highest to lowest.
 

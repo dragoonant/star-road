@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Rules that belong to a later milestone. Empty since M3.
-const DEFERRED: RegExp[] = [];
+const DEFERRED: RegExp[] = [/^UIX-\d+$/]; // collection screens: tested with the screens
 
 function testNames(dir: string): string {
   let out = '';
@@ -16,7 +16,7 @@ function testNames(dir: string): string {
 
 describe('spec coverage', () => {
   it('every rule id in the spec appears in a test name, except rules deferred to a later milestone', () => {
-    const spec = readFileSync('docs/spec/10-rules.md', 'utf8');
+    const spec = readFileSync('docs/spec/10-rules.md', 'utf8') + readFileSync('docs/spec/20-collection.md', 'utf8');
     const ids = [...new Set([...spec.matchAll(/\*\*([A-Z]+-\d+)\*\*/g)].map((m) => m[1]!))];
     expect(ids.length).toBeGreaterThan(100);
     const names = testNames('tests');

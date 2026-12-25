@@ -1,0 +1,274 @@
+{
+ "chapters": [
+  {
+   "id": "ch1",
+   "name": "Glass on the Road",
+   "encounterId": "quest-jackals",
+   "scale": {
+    "hp": 1,
+    "atk": 1
+   },
+   "first": 600,
+   "stardust": 40,
+   "xp": 120,
+   "glass": 20
+  },
+  {
+   "id": "ch2",
+   "name": "Requiem Lanterns",
+   "encounterId": "quest-moths",
+   "scale": {
+    "hp": 1,
+    "atk": 1
+   },
+   "first": 600,
+   "stardust": 40,
+   "xp": 150,
+   "glass": 20
+  },
+  {
+   "id": "ch3",
+   "name": "The Slag Ford",
+   "encounterId": "quest-tortoise",
+   "scale": {
+    "hp": 1,
+    "atk": 1
+   },
+   "first": 700,
+   "stardust": 50,
+   "xp": 180,
+   "glass": 25
+  },
+  {
+   "id": "ch4",
+   "name": "The Glass Pack",
+   "encounterId": "quest-pack",
+   "scale": {
+    "hp": 1.2,
+    "atk": 1.1
+   },
+   "first": 700,
+   "stardust": 50,
+   "xp": 220,
+   "glass": 25
+  },
+  {
+   "id": "ch5",
+   "name": "Three Lights Out",
+   "encounterId": "quest-mixed",
+   "scale": {
+    "hp": 1.3,
+    "atk": 1.2
+   },
+   "first": 800,
+   "stardust": 60,
+   "xp": 260,
+   "glass": 30
+  },
+  {
+   "id": "ch6",
+   "name": "Loose Strings",
+   "encounterId": "quest-wisps",
+   "scale": {
+    "hp": 1.6,
+    "atk": 1.4
+   },
+   "first": 800,
+   "stardust": 60,
+   "xp": 300,
+   "glass": 30
+  },
+  {
+   "id": "ch7",
+   "name": "Two Mountains Walking",
+   "encounterId": "quest-ford2",
+   "scale": {
+    "hp": 1.8,
+    "atk": 1.5
+   },
+   "first": 900,
+   "stardust": 70,
+   "xp": 360,
+   "glass": 35
+  },
+  {
+   "id": "ch8",
+   "name": "The Last Mile Marker",
+   "encounterId": "quest-mixed",
+   "scale": {
+    "hp": 2.4,
+    "atk": 1.8
+   },
+   "first": 1200,
+   "stardust": 80,
+   "xp": 420,
+   "glass": 40
+  }
+ ],
+ "board": [
+  {
+   "id": "bd-drill",
+   "name": "Lantern Drill",
+   "encounterId": "quest-jackals",
+   "scale": {
+    "hp": 1.2,
+    "atk": 1
+   },
+   "first": 0,
+   "stardust": 30,
+   "xp": 320,
+   "glass": 10,
+   "unlock": "ch2"
+  },
+  {
+   "id": "bd-glass",
+   "name": "Glass Gleaning",
+   "encounterId": "quest-pack",
+   "scale": {
+    "hp": 1.4,
+    "atk": 1.2
+   },
+   "first": 0,
+   "stardust": 30,
+   "xp": 120,
+   "glass": 60,
+   "unlock": "ch3"
+  },
+  {
+   "id": "bd-dust",
+   "name": "Moth Sweeping",
+   "encounterId": "quest-moths",
+   "scale": {
+    "hp": 1.6,
+    "atk": 1.3
+   },
+   "first": 0,
+   "stardust": 90,
+   "xp": 150,
+   "glass": 15,
+   "unlock": "ch5"
+  }
+ ],
+ "sky": [
+  {
+   "id": "sky-vhal-1",
+   "name": "Vhal, the Unstrung Lyre I",
+   "encounterId": "raid-vhal",
+   "scale": {
+    "hp": 1,
+    "atk": 1
+   },
+   "first": 1500,
+   "stardust": 150,
+   "xp": 500,
+   "glass": 60,
+   "unlock": "ch4"
+  },
+  {
+   "id": "sky-vhal-2",
+   "name": "Vhal, the Unstrung Lyre II",
+   "encounterId": "raid-vhal",
+   "scale": {
+    "hp": 1.8,
+    "atk": 1.4
+   },
+   "first": 2000,
+   "stardust": 200,
+   "xp": 800,
+   "glass": 90,
+   "unlock": "ch6"
+  },
+  {
+   "id": "sky-vhal-3",
+   "name": "Vhal, the Unstrung Lyre III",
+   "encounterId": "raid-vhal",
+   "scale": {
+    "hp": 3,
+    "atk": 1.9
+   },
+   "first": 3000,
+   "stardust": 300,
+   "xp": 1200,
+   "glass": 120,
+   "unlock": "ch8"
+  }
+ ],
+ "banners": [
+  {
+   "id": "bn-meridian",
+   "name": "Embers of the Meridian",
+   "featured": [
+    "ishara",
+    "w-ember-ssr",
+    "forge"
+   ]
+  },
+  {
+   "id": "bn-stormreader",
+   "name": "The Stormreaders",
+   "featured": [
+    "corvane",
+    "kestrel",
+    "w-gale-ssr"
+   ]
+  },
+  {
+   "id": "bn-vespers",
+   "name": "Vespers and Matins",
+   "featured": [
+    "aurelle",
+    "heron",
+    "w-dusk-ssr"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "kind": "zeniths",
+   "goal": 10,
+   "text": "Fire 10 Zeniths"
+  },
+  {
+   "kind": "conjunctions",
+   "goal": 3,
+   "text": "Make 3 Conjunctions"
+  },
+  {
+   "kind": "cancels",
+   "goal": 2,
+   "text": "Cancel 2 enemy specials"
+  },
+  {
+   "kind": "wins",
+   "goal": 2,
+   "text": "Win 2 battles"
+  },
+  {
+   "kind": "draws",
+   "goal": 1,
+   "text": "Go Stargazing once"
+  },
+  {
+   "kind": "raids",
+   "goal": 1,
+   "text": "Win a raid"
+  }
+ ],
+ "starter": {
+  "pilgrims": [
+   "dob",
+   "tamsin",
+   "hesper",
+   "maelis",
+   "pell"
+  ],
+  "weapons": [
+   "w-ember-r",
+   "w-stone-r",
+   "w-tide-r"
+  ],
+  "constellations": [
+   "archer"
+  ]
+ }
+}

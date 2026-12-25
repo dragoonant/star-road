@@ -1,0 +1,20 @@
+[
+  {"id":"w-ember-r","name":"Wick-Trimmer's Knife","element":"ember","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-ember-sr","name":"Brazier Glaive","element":"ember","rarity":"SR","power":70,"skill":{"bracket":"crest","stat":"atk","mag":0.07}},
+  {"id":"w-ember-ssr","name":"Meridian Brand","element":"ember","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}},
+  {"id":"w-tide-r","name":"Ferryman's Pole","element":"tide","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-tide-sr","name":"Tidewrit Staff","element":"tide","rarity":"SR","power":70,"skill":{"bracket":"sigil","stat":"hp","mag":0.12}},
+  {"id":"w-tide-ssr","name":"Moonpull Trident","element":"tide","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}},
+  {"id":"w-stone-r","name":"Milestone Chisel","element":"stone","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-stone-sr","name":"Cairn Hammer","element":"stone","rarity":"SR","power":70,"skill":{"bracket":"sigil","stat":"hp","mag":0.12}},
+  {"id":"w-stone-ssr","name":"Waymark Maul","element":"stone","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}},
+  {"id":"w-gale-r","name":"Fletcher's Knife","element":"gale","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-gale-sr","name":"Kite-String Bow","element":"gale","rarity":"SR","power":70,"skill":{"bracket":"crest","stat":"atk","mag":0.07}},
+  {"id":"w-gale-ssr","name":"Stormreader Lance","element":"gale","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}},
+  {"id":"w-dawn-r","name":"Matins Bell","element":"dawn","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-dawn-sr","name":"Lauds Censer","element":"dawn","rarity":"SR","power":70,"skill":{"bracket":"sigil","stat":"hp","mag":0.12}},
+  {"id":"w-dawn-ssr","name":"First-Light Sceptre","element":"dawn","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}},
+  {"id":"w-dusk-r","name":"Snuffer","element":"dusk","rarity":"R","power":40,"skill":{"bracket":"sigil","stat":"atk","mag":0.06}},
+  {"id":"w-dusk-sr","name":"Vesper Sickle","element":"dusk","rarity":"SR","power":70,"skill":{"bracket":"crest","stat":"atk","mag":0.07}},
+  {"id":"w-dusk-ssr","name":"Nightfall Reaper","element":"dusk","rarity":"SSR","power":110,"skill":{"bracket":"relic","stat":"atk","mag":0.1}}
+]

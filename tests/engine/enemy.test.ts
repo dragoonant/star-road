@@ -81,6 +81,26 @@ describe('enemies', () => {
   });
 });
 
+describe('growth and scaling', () => {
+  it('UNIT-4 SKL-6 a setup applies HP and attack multipliers and unlocks skills; a locked skill cannot be commanded', () => {
+    const plain = battle({ parties: [{ members: ['ishara'] }] });
+    const grown = battle({ parties: [{ members: ['ishara'], mods: { ishara: { hp: 1.5, atk: 2, skills: 2 } } }] });
+    expect([mem(plain.s, 0).maxHp, mem(plain.s, 0).atk, mem(plain.s, 0).cds.length]).toEqual([7800, 23000, 3]);
+    expect([mem(grown.s, 0).maxHp, mem(grown.s, 0).hp, mem(grown.s, 0).atk, mem(grown.s, 0).cds.length]).toEqual([11700, 11700, 46000, 2]);
+    expect(of(advance(grown.s, [{ type: 'useSkill', slot: 0, skill: 2 }], grown.c).events, 'commandRejected')[0]!.reason).toBe('no such skill');
+    expect(of(run(grown.s, grown.c, 80).ev, 'damage')[0]!.amount).toBe(4600);
+  });
+  it('ENM-5 a setup scales enemy HP, mode gauge and attack, summoned enemies included', () => {
+    const boss = enemy({ id: 'boss', hp: 4000, atk: 1000, modeGauge: 500, triggers: [{ hpPct: 0.99, summon: ['add'] }] });
+    const b = battle({ enemies: [boss], parties: SOLO });
+    b.c.enemies['add'] = enemy({ id: 'add', hp: 2000, atk: 300 });
+    const s = createBattle({ ...b.s.setup, scale: { hp: 2, atk: 1.5 } }, b.c);
+    expect(s.enemies[0]).toMatchObject({ hp: 8000, maxHp: 8000, atk: 1500, modeMax: 1000 });
+    const r = run(edit(s, (n) => { n.tuning = b.s.tuning; }), b.c, 80);
+    expect(r.s.enemies[1]).toMatchObject({ id: 'add', maxHp: 4000, atk: 450 });
+  });
+});
+
 describe('summons', () => {
   it('ENM-4 a trigger summons enemies with an empty gauge; they are targeted, hit by area actions and needed for victory', () => {
     const boss = enemy({ id: 'boss', hp: 4000, triggers: [{ hpPct: 0.9, summon: ['add', 'add', 'missing'] }] });

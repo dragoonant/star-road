@@ -44,7 +44,7 @@ export interface EnemyDef {
   skills: EnemySkillDef[]; specials: SpecialDef[]; phases: PhaseDef[]; triggers?: TriggerDef[];
 }
 export interface ConstellationDef {
-  id: string; name: string; element: Element; aura?: EffectDef;
+  id: string; name: string; element: Element; rarity?: 'R' | 'SR' | 'SSR'; aura?: EffectDef;
   invoke: { cooldownSec: number; target: 'party' | 'allEnemies'; effects: EffectDef[] };
 }
 export interface EncounterDef { id: string; name: string; kind: 'quest' | 'raid'; enemies: string[] }
@@ -92,8 +92,10 @@ export interface Enemy {
   cast: Cast | null; stagger: number; effects: Effect[]; resist: Record<string, number>;
   phase: number; specialIndex: number; actions: number; fired: number[]; damageByParty: number[]; dead: boolean;
 }
-export interface PartySetup { members: string[]; main?: string | null; subs?: string[]; behavior?: Partial<Behavior> }
-export interface Setup { encounterId: string; parties: PartySetup[]; seed: number; tuning?: Record<string, number> }
+/** Growth from outside the battle (UNIT-4): stat multipliers and how many skills are unlocked. */
+export interface MemberMods { hp?: number; atk?: number; skills?: number }
+export interface PartySetup { members: string[]; main?: string | null; subs?: string[]; behavior?: Partial<Behavior>; mods?: Record<string, MemberMods> }
+export interface Setup { encounterId: string; parties: PartySetup[]; seed: number; tuning?: Record<string, number>; scale?: { hp: number; atk: number } }
 
 export type Command =
   | { type: 'useSkill'; slot: number; skill: number; ally?: number }

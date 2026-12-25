@@ -4,7 +4,7 @@ import { checkKeys } from './spec-keys';
 // Every tuning key the code reads with tn(state, 'key') must exist in tuning.json.
 function codeKeys(): string[] {
   const keys = new Set<string>();
-  for (const dir of ['src/engine', 'src', 'tools']) for (const f of readdirSync(dir)) if (f.endsWith('.ts')) for (const m of readFileSync(dir + '/' + f, 'utf8').matchAll(/\btn\(\s*\w+,\s*'([a-zA-Z]+\.[^']+)'/g)) keys.add(m[1]!);
+  for (const dir of ['src/engine', 'src/meta', 'src/client', 'src/client/battle', 'src', 'tools']) for (const f of readdirSync(dir)) if (f.endsWith('.ts')) for (const m of readFileSync(dir + '/' + f, 'utf8').matchAll(/\bt(?:n)?\(\s*\w+,\s*'([a-zA-Z]+\.[^']+)'/g)) keys.add(m[1]!);
   return [...keys];
 }
 

@@ -1,12 +1,8 @@
 [
-  { "id": "forge", "name": "The Forge", "element": "ember",
-    "aura": { "type": "status", "kind": "atkUp", "mag": 0.2, "durationSec": 0, "bracket": "elemental", "permanent": true },
-    "invoke": { "cooldownSec": 60, "target": "party", "effects": [ { "type": "status", "kind": "atkUp", "id": "forge.call", "mag": 0.3, "durationSec": 10, "bracket": "unique" } ] } },
-  { "id": "shieldbearer", "name": "The Shieldbearer", "element": "stone",
-    "aura": { "type": "status", "kind": "defUp", "mag": 0.2, "durationSec": 0, "bracket": "elemental", "permanent": true },
-    "invoke": { "cooldownSec": 60, "target": "party", "effects": [ { "type": "shield", "flat": 2500, "durationSec": 12 } ] } },
-  { "id": "cupbearer", "name": "The Cupbearer", "element": "tide",
-    "invoke": { "cooldownSec": 75, "target": "party", "effects": [ { "type": "heal", "pct": 0.3 } ] } },
-  { "id": "archer", "name": "The Archer", "element": "dawn",
-    "invoke": { "cooldownSec": 70, "target": "allEnemies", "effects": [ { "type": "damage", "mult": 6 } ] } }
+  {"id":"forge","name":"The Forge","element":"ember","aura":{"type":"status","kind":"atkUp","mag":0.2,"durationSec":0,"bracket":"elemental","permanent":true},"invoke":{"cooldownSec":60,"target":"party","effects":[{"type":"status","kind":"atkUp","id":"forge.call","mag":0.3,"durationSec":10,"bracket":"unique"}]},"rarity":"SSR"},
+  {"id":"shieldbearer","name":"The Shieldbearer","element":"stone","aura":{"type":"status","kind":"defUp","mag":0.2,"durationSec":0,"bracket":"elemental","permanent":true},"invoke":{"cooldownSec":60,"target":"party","effects":[{"type":"shield","flat":2500,"durationSec":12}]},"rarity":"SR"},
+  {"id":"cupbearer","name":"The Cupbearer","element":"tide","invoke":{"cooldownSec":75,"target":"party","effects":[{"type":"heal","pct":0.3}]},"rarity":"SR"},
+  {"id":"archer","name":"The Archer","element":"dawn","invoke":{"cooldownSec":70,"target":"allEnemies","effects":[{"type":"damage","mult":6}]},"rarity":"R"},
+  {"id":"weaver","name":"The Weaver","element":"gale","rarity":"SR","aura":{"type":"status","kind":"haste","mag":0.1,"durationSec":0,"bracket":"elemental","permanent":true},"invoke":{"cooldownSec":65,"target":"party","effects":[{"type":"status","kind":"doubleUp","mag":0.3,"durationSec":10}]}},
+  {"id":"heron","name":"The Night-Heron","element":"dusk","rarity":"SSR","aura":{"type":"status","kind":"critUp","mag":0.1,"durationSec":0,"bracket":"elemental","permanent":true},"invoke":{"cooldownSec":70,"target":"allEnemies","effects":[{"type":"status","kind":"defDown","mag":0.2,"durationSec":12,"accuracy":1}]}}
 ]

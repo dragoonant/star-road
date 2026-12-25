@@ -191,9 +191,11 @@ function damageEnemy(x: Ctx, pIdx: number, e: Enemy, amount: number, src: Damage
 }
 
 function makeEnemy(s: State, d: EnemyDef, id: string, gauge: number): Enemy {
+  const k = s.setup.scale ?? { hp: 1, atk: 1 }; // ENM-5
+  const hp = Math.max(1, Math.round(d.hp * k.hp));
   return {
-    index: s.enemies.length, id, name: d.name, element: d.element, hp: d.hp, maxHp: d.hp, atk: d.atk, def: d.def, spd: d.spd,
-    gauge, pips: 0, maxPips: d.pips, mode: 'normal', modeGauge: 0, modeMax: d.modeGauge, modeTicks: 0,
+    index: s.enemies.length, id, name: d.name, element: d.element, hp, maxHp: hp, atk: Math.max(0, Math.round(d.atk * k.atk)), def: d.def, spd: d.spd,
+    gauge, pips: 0, maxPips: d.pips, mode: 'normal', modeGauge: 0, modeMax: Math.round(d.modeGauge * k.hp), modeTicks: 0,
     cast: null, stagger: 0, effects: [], resist: { ...(d.resist ?? {}) }, phase: 0, specialIndex: 0, actions: 0, fired: [],
     damageByParty: s.parties.map(() => 0), dead: false,
   };
@@ -554,7 +556,7 @@ export function checkCommand(s: State, c: Content, pIdx: number, cmd: Command): 
     case 'useSkill': {
       const m = slotMember(p, cmd.slot);
       if (!m) return 'no front member in that slot';
-      const def = c.units[m.uid]?.skills[cmd.skill];
+      const def = cmd.skill < m.cds.length ? c.units[m.uid]?.skills[cmd.skill] : undefined; // SKL-6
       if (!def) return 'no such skill';
       if ((m.cds[cmd.skill] ?? 0) > 0) return 'that skill is on cooldown';
       if (def.kind === 'instant') {
@@ -659,10 +661,13 @@ export function createBattle(setup: Setup, c: Content, baseTuning: Record<string
       if (!d || seen.has(uid) || members.length >= nFront + nBack) continue; // RAID-1, INV-6
       seen.add(uid);
       const i = members.length;
+      const mod = ps.mods?.[uid] ?? {}; // UNIT-4
+      const hp = Math.max(1, Math.round(d.hp * (mod.hp ?? 1))), atk = Math.max(1, Math.round(d.atk * (mod.atk ?? 1)));
+      const nSkills = Math.max(0, Math.min(d.skills.length, mod.skills ?? tn(s, 'skill.baseSlots'))); // SKL-6
       members.push({
         uid, name: d.name, element: d.element, pos: i < nFront ? 'front' : 'back', slot: i < nFront ? i : i - nFront,
-        hp: d.hp, maxHp: d.hp, atk: d.atk, def: d.def, spd: d.spd, gauge: i < nFront ? startGauge() : 0, bar: 0,
-        hold: false, heldSince: -1, autoAttack: true, queued: -1, cds: d.skills.map(() => 0), instantLock: 0, effects: [],
+        hp, maxHp: hp, atk, def: d.def, spd: d.spd, gauge: i < nFront ? startGauge() : 0, bar: 0,
+        hold: false, heldSince: -1, autoAttack: true, queued: -1, cds: d.skills.slice(0, nSkills).map(() => 0), instantLock: 0, effects: [],
       });
     }
     const lock = secT(s, tn(s, 'summon.initialLockSec'));
