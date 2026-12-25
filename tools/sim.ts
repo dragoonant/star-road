@@ -1,5 +1,5 @@
 // Headless battles played by the deterministic bot, with the invariants of spec section 23 checked every tick.
-// npm run sim -- [--games 50] [--seed 1] [--encounter raid-vhal] [--parties 2] [--zenith chain|asap|onEclipsed] [--skills onCooldown|saveForEclipsed]
+// npm run sim -- [--games 50] [--seed 1] [--encounter raid-vhal] [--parties 2] [--zenith chain|asap|onEclipsed] [--skills onCooldown|saveForEclipsed] [--passive]
 import { advance, botCommands, content, createBattle, DEFAULT_BEHAVIOR, front, serialize, tn } from '../src/engine/index';
 import type { Behavior, Command, Setup, State } from '../src/engine/index';
 
@@ -12,6 +12,7 @@ const games = Number(arg('games', '50'));
 const seed0 = Number(arg('seed', '1'));
 const only = arg('encounter', '');
 const partiesArg = Number(arg('parties', '0'));
+const passive = args.includes('--passive'); // the player sends nothing: the floor a new player starts from
 const behavior: Behavior = { ...DEFAULT_BEHAVIOR, zenith: arg('zenith', 'chain') as Behavior['zenith'], skills: arg('skills', 'onCooldown') as Behavior['skills'] };
 
 const ROSTER = ['ishara', 'maelis', 'oren', 'kestrel', 'aurelle', 'vesk', 'junia', 'dob'];
@@ -67,7 +68,7 @@ export function playOne(setup: Setup, checkEvery = 1): RunResult {
   const botEvery = Math.round((tn(s, 'ai.decisionIntervalSec') * 1000) / tn(s, 'time.tickMs'));
   let guard = 0;
   while (!s.over && guard++ < s.limitTicks + 10) {
-    const cmds: Command[] = s.tick % botEvery === 0 ? botCommands(s, s.controlled, behavior) : [];
+    const cmds: Command[] = !passive && s.tick % botEvery === 0 ? botCommands(s, s.controlled, behavior) : [];
     const r = advance(s, cmds);
     for (const e of r.events) events[e.type] = (events[e.type] ?? 0) + 1;
     if (r.state.tick % checkEvery === 0 || r.state.over) failures.push(...invariants(r.state, s));

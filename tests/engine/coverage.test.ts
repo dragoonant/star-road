@@ -3,13 +3,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Rules that belong to later milestones (client, save, effects table). Remove an entry when its milestone lands.
-const DEFERRED = [/^HUD-\d+$/, /^SAV-\d+$/, /^INV-3$/];
+const DEFERRED = [/^HUD-6$/]; // raid plates: M3
 
 function testNames(dir: string): string {
   let out = '';
   for (const f of readdirSync(dir, { withFileTypes: true })) {
     if (f.isDirectory()) out += testNames(join(dir, f.name));
-    else if (f.name.endsWith('.test.ts')) out += readFileSync(join(dir, f.name), 'utf8').split('\n').filter((l) => /^\s*it\(/.test(l)).join('\n');
+    else if (/\.(test|spec)\.ts$/.test(f.name)) out += readFileSync(join(dir, f.name), 'utf8').split('\n').filter((l) => /^\s*(it|test)\(/.test(l)).join('\n');
   }
   return out;
 }
