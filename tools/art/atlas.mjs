@@ -6,6 +6,7 @@ const RAW = 'art/raw/gemini', OUT = 'public/art/anim';
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync('art/anim/roster', { recursive: true });
 const IDS = ['ishara', 'dob', 'maelis', 'junia', 'oren', 'kestrel', 'aurelle', 'vesk', 'corvane', 'pell', 'hesper', 'tamsin', 'jackal', 'tortoise', 'moth', 'wisp', 'vhal'];
 const ROWS = [['idle', 6, true], ['run', 12, true], ['attack', 12, false], ['cast', 9, false], ['hit', 10, false], ['fall', 8, false]];
+const FIRST6 = ['hesper', 'tamsin']; // the second half of these sheets changes pose
 const mag = (r, g, b) => r > 150 && b > 150 && g < 110 && r - g > 90 && b - g > 90;
 function key(data, w, h) {
   const stack = []; for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x); for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
@@ -33,20 +34,22 @@ for (const id of IDS) {
     const cell = (k, x, y, w, h) => img(k).extract({ left: x, top: y, width: w, height: h }).png().toBuffer();
     const ha = await bbox(await cell(a, 0, 0, cw, ch)), hb = await bbox(await cell(b, 0, 2 * bh, bw, bh));
     const s = (ha.y1 - ha.y0) / (hb.y1 - hb.y0); const comps = [];
-    for (const [srcRow, dstRow] of [[2, 0], [0, 1]]) for (let i = 0; i < 6; i++) {
-      const c = await cell(b, i * bw, srcRow * bh, bw, bh); const bb = await bbox(c);
+    const nf = FIRST6.includes(id) ? 6 : 12; // rows 1-2 are the run and rows 3-4 the idle, read in order
+    for (const [srcRow, dstRow] of [[2, 0], [0, 1]]) for (let i = 0; i < nf; i++) {
+      const c = await cell(b, (i % 6) * bw, (srcRow + Math.floor(i / 6)) * bh, bw, bh); const bb = await bbox(c);
       const piece = await sharp(c).extract({ left: bb.x0, top: bb.y0, width: bb.x1 - bb.x0 + 1, height: bb.y1 - bb.y0 + 1 }).resize({ width: Math.max(1, Math.round((bb.x1 - bb.x0 + 1) * s)) }).png().toBuffer({ resolveWithObject: true });
       const cx = ((bb.x0 + bb.x1) / 2 - bw / 2) * s + cw / 2, foot = dstRow * ch + ha.y1 - (bh - 1 - bb.y1 > bh * 0.2 ? 0 : 0);
       comps.push({ input: piece.data, left: Math.round(Math.max(0, Math.min(cw - piece.info.width, cx - piece.info.width / 2)) + i * cw), top: Math.max(dstRow * ch, foot - piece.info.height + 1 + Math.round((bb.y1 - hb.y1) * s)) });
     }
     const lower = await sharp(sheet).extract({ left: 0, top: 2 * ch, width: a.w, height: a.h - 2 * ch }).png().toBuffer();
-    sheet = await sharp({ create: { width: a.w, height: a.h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: lower, left: 0, top: 2 * ch }, ...comps]).png().toBuffer();
-    counts[0] = 6; counts[1] = 6;
+    sheet = await sharp({ create: { width: cw * 12, height: a.h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: lower, left: 0, top: 2 * ch }, ...comps]).png().toBuffer();
+    counts[0] = nf; counts[1] = nf;
   }
   await sharp(sheet).webp({ quality: 86, alphaQuality: 90 }).toFile(`${OUT}/${id}.webp`);
   const fb = await bbox(await sharp(sheet).extract({ left: 0, top: 0, width: cw, height: ch }).png().toBuffer());
-  meta[id] = { cell: [cw, ch], fig: { cx: Math.round((fb.x0 + fb.x1) / 2), top: fb.y0, base: fb.y1 }, anims: Object.fromEntries(ROWS.map(([n, fps, loop], r) => [n, { row: r, n: counts[r], fps, loop }])) };
+  meta[id] = { cell: [cw, ch], fig: { cx: Math.round((fb.x0 + fb.x1) / 2), top: fb.y0, base: fb.y1 }, anims: Object.fromEntries(ROWS.map(([n, fps, loop], r) => [n, { row: r, n: counts[r], fps: counts[r] === 12 ? (n === 'run' ? 16 : 8) : fps, loop }])) };
   boards.push({ id, buf: await sharp(sheet).resize({ width: 1168 }).png().toBuffer() });
+  if (process.argv.includes('--strips')) await sharp(sheet).extract({ left: 0, top: 0, width: Math.min(cw * 12, (await sharp(sheet).metadata()).width), height: ch * 2 }).flatten({ background: '#161b46' }).resize({ width: 1500 }).jpeg({ quality: 84 }).toFile('art/anim/roster/strip-' + id + '.jpg');
 }
 fs.writeFileSync('src/data/anim.json', JSON.stringify(meta, null, 1) + '\n');
 for (let part = 0; part * 6 < boards.length; part++) {

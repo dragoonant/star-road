@@ -12,14 +12,14 @@
   "anims": {
    "idle": {
     "row": 0,
-    "n": 6,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 6,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -54,21 +54,21 @@
    292
   ],
   "fig": {
-   "cx": 144,
+   "cx": 141,
    "top": 39,
    "base": 281
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -103,21 +103,21 @@
    292
   ],
   "fig": {
-   "cx": 145,
+   "cx": 155,
    "top": 26,
    "base": 283
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -152,21 +152,21 @@
    292
   ],
   "fig": {
-   "cx": 139,
+   "cx": 132,
    "top": 40,
    "base": 279
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -201,21 +201,21 @@
    292
   ],
   "fig": {
-   "cx": 148,
+   "cx": 147,
    "top": 24,
    "base": 277
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -250,21 +250,21 @@
    292
   ],
   "fig": {
-   "cx": 149,
-   "top": 28,
+   "cx": 147,
+   "top": 27,
    "base": 282
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -299,21 +299,21 @@
    292
   ],
   "fig": {
-   "cx": 145,
-   "top": 26,
+   "cx": 142,
+   "top": 25,
    "base": 281
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -348,21 +348,21 @@
    292
   ],
   "fig": {
-   "cx": 145,
+   "cx": 142,
    "top": 14,
    "base": 284
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -397,21 +397,21 @@
    292
   ],
   "fig": {
-   "cx": 154,
+   "cx": 152,
    "top": 51,
    "base": 279
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -446,21 +446,21 @@
    292
   ],
   "fig": {
-   "cx": 136,
+   "cx": 138,
    "top": 26,
    "base": 282
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -495,20 +495,20 @@
    292
   ],
   "fig": {
-   "cx": 120,
+   "cx": 169,
    "top": 29,
    "base": 278
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
+    "n": 6,
     "fps": 6,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
+    "n": 6,
     "fps": 12,
     "loop": true
    },
@@ -544,20 +544,20 @@
    292
   ],
   "fig": {
-   "cx": 145,
-   "top": 36,
+   "cx": 169,
+   "top": 35,
    "base": 284
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
+    "n": 6,
     "fps": 6,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
+    "n": 6,
     "fps": 12,
     "loop": true
    },
@@ -593,21 +593,21 @@
    292
   ],
   "fig": {
-   "cx": 150,
+   "cx": 148,
    "top": 71,
    "base": 254
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -642,21 +642,21 @@
    292
   ],
   "fig": {
-   "cx": 147,
+   "cx": 145,
    "top": 45,
    "base": 279
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -691,21 +691,21 @@
    292
   ],
   "fig": {
-   "cx": 152,
+   "cx": 147,
    "top": 47,
    "base": 267
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
@@ -740,21 +740,21 @@
    292
   ],
   "fig": {
-   "cx": 150,
+   "cx": 149,
    "top": 88,
    "base": 223
   },
   "anims": {
    "idle": {
     "row": 0,
-    "n": 8,
-    "fps": 6,
+    "n": 12,
+    "fps": 8,
     "loop": true
    },
    "run": {
     "row": 1,
-    "n": 8,
-    "fps": 12,
+    "n": 12,
+    "fps": 16,
     "loop": true
    },
    "attack": {
