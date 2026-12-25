@@ -1,0 +1,6 @@
+/* M0 placeholder page only. The real visual tokens come from docs/presentation-concept.md at M2. */
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0d1024; color: #efe6cf; font-family: Georgia, 'Times New Roman', serif; }
+.title { min-height: 100dvh; display: grid; place-content: center; text-align: center; padding: 24px; gap: 8px; }
+.title h1 { margin: 0; letter-spacing: 0.3em; font-weight: 400; font-size: clamp(28px, 8vw, 64px); }
+.sub { margin: 0; opacity: 0.75; }
