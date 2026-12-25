@@ -1,0 +1,835 @@
+{
+ "ishara": {
+  "cell": [
+   340,
+   255
+  ],
+  "fig": {
+   "cx": 184,
+   "top": 22,
+   "base": 247
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 6,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 6,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "dob": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 144,
+   "top": 39,
+   "base": 281
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "maelis": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 145,
+   "top": 26,
+   "base": 283
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "junia": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 139,
+   "top": 40,
+   "base": 279
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "oren": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 148,
+   "top": 24,
+   "base": 277
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "kestrel": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 149,
+   "top": 28,
+   "base": 282
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "aurelle": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 145,
+   "top": 26,
+   "base": 281
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "vesk": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 145,
+   "top": 14,
+   "base": 284
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "corvane": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 154,
+   "top": 51,
+   "base": 279
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "pell": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 136,
+   "top": 26,
+   "base": 282
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "hesper": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 120,
+   "top": 29,
+   "base": 278
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "tamsin": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 145,
+   "top": 36,
+   "base": 284
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "jackal": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 150,
+   "top": 71,
+   "base": 254
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "tortoise": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 147,
+   "top": 45,
+   "base": 279
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "moth": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 152,
+   "top": 47,
+   "base": 267
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "wisp": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 150,
+   "top": 88,
+   "base": 223
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ },
+ "vhal": {
+  "cell": [
+   292,
+   292
+  ],
+  "fig": {
+   "cx": 151,
+   "top": 24,
+   "base": 282
+  },
+  "anims": {
+   "idle": {
+    "row": 0,
+    "n": 8,
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "row": 1,
+    "n": 8,
+    "fps": 12,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "n": 8,
+    "fps": 12,
+    "loop": false
+   },
+   "cast": {
+    "row": 3,
+    "n": 8,
+    "fps": 9,
+    "loop": false
+   },
+   "hit": {
+    "row": 4,
+    "n": 8,
+    "fps": 10,
+    "loop": false
+   },
+   "fall": {
+    "row": 5,
+    "n": 8,
+    "fps": 8,
+    "loop": false
+   }
+  }
+ }
+}

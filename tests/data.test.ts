@@ -28,3 +28,18 @@ it('HUD-2 every pilgrim and every enemy has its own battle sprite, and every bac
   expect(missing).toEqual([]);
   for (const b of ['road', 'ford', 'sky']) expect(existsSync('public/art/bg/' + b + '.webp'), b).toBe(true);
 });
+
+import animAtlas from '../src/data/anim.json';
+import { existsSync as animExists } from 'node:fs';
+import unitsForAnim from '../src/data/units.json';
+import enemiesForAnim from '../src/data/enemies.json';
+
+it('HUD-2 every pilgrim and every enemy except the practice post has an animation atlas with idle, run, attack, cast, hit and fall', () => {
+  const ids = [...unitsForAnim.map((u) => u.id), ...enemiesForAnim.map((e) => e.id).filter((id) => id !== 'post')];
+  for (const id of ids) {
+    const a = (animAtlas as Record<string, { anims: Record<string, { n: number }> }>)[id];
+    expect(a, id).toBeTruthy();
+    for (const n of ['idle', 'run', 'attack', 'cast', 'hit', 'fall']) expect(a!.anims[n]!.n, id + ' ' + n).toBeGreaterThanOrEqual(6);
+    expect(animExists('public/art/anim/' + id + '.webp'), id).toBe(true);
+  }
+});

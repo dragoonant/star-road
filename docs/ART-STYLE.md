@@ -56,3 +56,11 @@ Owner feedback on the first battle screen: the scene looked dull, one character 
 - Units stand on the ground band with soft shadows; hits spark and flash; Zeniths dim the stage; skill names ride on small ribbons.
 
 These sprites are build art pending the owner's verdict, not final production art.
+
+## 6. Battle animation (owner-approved direction, 2026-12-25)
+- Owner verdict on the first generated sheet: "Yes this is a millions times better." Two earlier routes were rejected: separate still frames ("the same pose over and over") and frames cut from image-to-video clips ("not usable").
+- Each unit has one 8-column, 6-row sheet on a flat magenta ground, generated with its approved sprite attached as the reference. Rows: idle, run (enemies: move), attack, cast (enemies: charged special), hit, defeated.
+- A cast always shows a charge: a magic circle under the feet, an aura that grows, then the release. An attack shows the wind-up, one arc with an element trail, the impact and the recovery. The unit keeps the same gear in hand in every frame.
+- `tools/art/atlas.mjs` keys the sheets into `public/art/anim/<id>.webp` and writes `src/data/anim.json` (cell size, figure box, frames and speed per animation). A test fails if a unit has no atlas.
+- In battle: the party runs in, then idles; a basic attack plays attack, a skill or Zenith plays cast, damage plays hit, an enemy readying an Omen loops its charge frames, and a defeated enemy plays defeated and fades.
+- Known gaps: idle and run are 6 to 8 frames; a second sheet (6 columns, 4 rows: run, idle) gave one pilgrim a better run and can be done per unit. Knocked-out pilgrims leave the line without playing defeated.

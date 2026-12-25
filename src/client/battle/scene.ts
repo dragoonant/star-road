@@ -3,6 +3,11 @@
 import { content, front, query } from '../../engine/index';
 import type { Element, Enemy, GameEvent, Member, State } from '../../engine/index';
 import { EFFECTS } from './effects';
+import animData from '../../data/anim.json';
+
+interface AnimDef { row: number; n: number; fps: number; loop: boolean }
+interface Atlas { cell: number[]; fig: { cx: number; top: number; base: number }; anims: Record<string, AnimDef> }
+const ATLAS = animData as unknown as Record<string, Atlas>;
 
 export const ELEMENT_COLOR: Record<Element, string> = {
   ember: '#f0763a', tide: '#4fb0ea', stone: '#d2ae62', gale: '#6fd6a6', dawn: '#f7e08a', dusk: '#a685f0',
@@ -31,6 +36,8 @@ export class Scene {
   private slashes: Slash[] = [];
   private motes: { x: number; y: number; v: number; r: number; p: number }[] = [];
   private lunge: Record<string, number> = {}; // unit key -> seconds left
+  private anim: Record<string, { name: string; at: number }> = {}; // unit key -> the one-shot animation it is playing
+  private intro = 0.9; // seconds of the party running in
   private hurt: Record<string, number> = {};
   private fade: Record<string, number> = {}; // dead enemy -> seconds of dissolve left
   private flash = 0; private flashColor = '#fff';
@@ -93,7 +100,7 @@ export class Scene {
           const hx = at.x + (Math.random() - 0.5) * at.size * 0.5, hy = at.y - at.size * (0.3 + Math.random() * 0.4);
           this.float(hx, hy - at.size * 0.2, amount.toLocaleString('en-US'), src === 'conjunction' ? '#ffffff' : big ? '#ffd98a' : mine ? '#fff6dc' : '#aab3e0', big ? 26 : mine ? 18 : 12, big ? 1.3 : 0.8);
           if (mine || big) {
-            this.hurt[`e${en.index}`] = 0.14;
+            this.hurt[`e${en.index}`] = 0.14; this.play(`e${en.index}`, 'hit');
             const member = s.parties[p]?.members.find((m) => m.pos === 'front' && m.slot === e['slot']);
             const color = big ? '#fff3cf' : member ? ELEMENT_COLOR[member.element] : '#ffffff';
             this.spark(hx, hy, color, big ? 14 : 6, big ? 260 : 170);
@@ -101,7 +108,7 @@ export class Scene {
           }
         } else if (e['party'] === p) {
           const at = this.memberPos(e['slot'] as number);
-          this.hurt[`m${e['slot'] as number}`] = 0.2;
+          this.hurt[`m${e['slot'] as number}`] = 0.2; this.play(`m${e['slot'] as number}`, 'hit');
           this.spark(at.x, at.y - at.size * 0.5, '#ff7b86', 5, 140);
           this.float(at.x, at.y - at.size * 1.0, `-${amount.toLocaleString('en-US')}`, '#ff8f98', 17, 0.9);
         }
@@ -109,22 +116,24 @@ export class Scene {
         const at = this.memberPos(e['slot'] as number);
         this.spark(at.x, at.y - at.size * 0.4, '#8fe0a8', 6, 60, -90);
         this.float(at.x, at.y - at.size * 1.0, `+${(e['amount'] as number).toLocaleString('en-US')}`, '#8fe0a8', 17, 0.9);
-      } else if (fx === 'lunge' && e['party'] === p) this.lunge[`m${e['slot'] as number}`] = 0.26;
-      else if (fx === 'enemyLunge') this.lunge[`e${e['enemy'] as number}`] = 0.3;
+      } else if (fx === 'lunge' && e['party'] === p) { this.lunge[`m${e['slot'] as number}`] = 0.6; this.play(`m${e['slot'] as number}`, 'attack'); }
+      else if (fx === 'enemyLunge') { this.lunge[`e${e['enemy'] as number}`] = 0.6; this.play(`e${e['enemy'] as number}`, 'attack'); }
       else if (fx === 'callout' && e['party'] === p && typeof e['name'] === 'string') {
         const at = this.memberPos((e['slot'] as number) ?? 0);
+        this.play(`m${(e['slot'] as number) ?? 0}`, 'cast');
         this.float(at.x, at.y - at.size * 1.16, e['name'], '#ffe2a8', 12, 1.1, true);
       } else if (fx === 'zenithFlash') {
         if (e['party'] === p) {
           const at = typeof e['slot'] === 'number' ? this.memberPos(e['slot']) : { x: this.w * 0.3, y: this.h * 0.8, size: this.h * 0.3 };
           this.dim = 0.7; this.flash = 0.25; this.flashColor = '#fff3cf';
+          if (typeof e['slot'] === 'number') { delete this.anim[`m${e['slot']}`]; this.play(`m${e['slot']}`, 'cast'); }
           this.burst = { x: at.x, y: at.y - at.size * 0.5, age: 0, color: '#ffe2a8' };
           this.banner = { text: String(e['name'] ?? ''), sub: e.type === 'zenith' ? 'Zenith' : 'Constellation', age: 0 };
         }
       } else if (fx === 'conjunctionLines' && e['party'] === p) { this.lines = 1.0; this.flash = 0.5; this.flashColor = '#ffffff'; this.dim = 0.8; this.banner = { text: `Conjunction x${e['links'] as number}`, sub: 'the stars align', age: 0 }; }
       else if (fx === 'shake') { this.shake = 0.4; this.flash = 0.25; this.flashColor = '#d2434f'; }
       else if (fx === 'cancelBurst') { this.banner = { text: 'Cancelled!', sub: '', age: 0 }; const en = s.enemies[e['enemy'] as number]; if (en) { const at = this.enemyPos(s, en); this.spark(at.x, at.y - at.size * 0.5, '#ffffff', 18, 280); } }
-      else if (fx === 'dissolve') this.fade[`e${e['enemy'] as number}`] = 0.7;
+      else if (fx === 'dissolve') { this.fade[`e${e['enemy'] as number}`] = 1.5; this.anim[`e${e['enemy'] as number}`] = { name: 'fall', at: this.t }; }
       else if (fx === 'modeBanner') {
         const text = e.type === 'modeChanged' ? `${s.enemies[e['enemy'] as number]?.name ?? ''}` : e.type === 'partyWiped' ? `Party ${(e['party'] as number) + 1} has fallen` : e.type === 'controlPassed' ? `You now lead party ${(e['party'] as number) + 1}` : e.type === 'summoned' ? `${String(e['name'])} appears` : 'The enemy changes';
         this.banner = { text, sub: e.type === 'modeChanged' ? String(e['mode']) : '', age: 0 };
@@ -136,6 +145,13 @@ export class Scene {
     }
     if (this.floaters.length > 60) this.floaters.splice(0, this.floaters.length - 60);
     if (this.sparks.length > 240) this.sparks.splice(0, this.sparks.length - 240);
+  }
+  /** Starts a one-shot animation on a unit. A hit never interrupts an attack or a cast. */
+  private play(key: string, name: string): void {
+    const cur = this.anim[key];
+    if (cur && cur.name === 'fall') return;
+    if (name === 'hit' && cur && (cur.name === 'attack' || cur.name === 'cast' || (cur.name === 'hit' && this.t - cur.at < 0.35))) return;
+    this.anim[key] = { name, at: this.t };
   }
   private float(x: number, y: number, text: string, color: string, size: number, life: number, pill = false): void {
     this.floaters.push({ x, y, text, color, size, age: 0, life, pill });
@@ -149,7 +165,7 @@ export class Scene {
 
   draw(s: State, dt: number, focus: boolean, selected: number): void {
     const c = this.ctx, w = this.w, h = this.h;
-    this.t += dt;
+    this.t += dt; if (this.intro > 0) this.intro -= dt;
     c.save();
     if (this.shake > 0) { this.shake -= dt; c.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10); }
     this.drawBackdrop();
@@ -292,7 +308,8 @@ export class Scene {
     c.save(); c.translate(x, y); c.scale(1, 0.26); c.translate(-x, -y); c.fillStyle = g; c.beginPath(); c.arc(x, y, rx, 0, Math.PI * 2); c.fill(); c.restore();
   }
   /** Draws a unit standing at (x, y): ground shadow, then the sprite with breathing, hover and a hit flash. */
-  private unit(id: string, x: number, y: number, size: number, o: { hurt?: number; alpha?: number; phase?: number }): void {
+  private unit(id: string, x: number, y: number, size: number, o: { hurt?: number; alpha?: number; phase?: number; key?: string; loop?: string }): void {
+    if (this.animated(id, x, y, size, o)) return;
     const c = this.ctx, img = image(`sprites/${id}`);
     const hover = HOVER[id] ?? 0;
     const lift = hover * size + (hover ? Math.sin(this.t * 2.2 + (o.phase ?? 0)) * size * 0.03 : 0);
@@ -312,12 +329,36 @@ export class Scene {
     if ((o.hurt ?? 0) > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, (o.hurt ?? 0) * 6) * alpha; c.drawImage(img, -dw / 2, -dh, dw, dh); c.globalCompositeOperation = 'source-over'; }
     c.restore(); c.globalAlpha = 1;
   }
+  /** Draws a unit from its animation atlas: the one-shot it is playing, else its looping state. False while the atlas is missing or loading. */
+  private animated(id: string, x: number, y: number, size: number, o: { hurt?: number; alpha?: number; phase?: number; key?: string; loop?: string }): boolean {
+    const a = ATLAS[id]; if (!a) return false;
+    const img = image(`anim/${id}`); if (!img) return false;
+    const c = this.ctx, cw = a.cell[0]!, ch = a.cell[1]!;
+    let def = a.anims[o.loop === 'run' ? 'run' : 'idle']!, frame = Math.floor((this.t + (o.phase ?? 0)) * def.fps) % def.n;
+    if (o.loop === 'charge') { def = a.anims['cast']!; frame = 1 + (Math.floor(this.t * 7) % 3); }
+    const cur = o.key ? this.anim[o.key] : undefined;
+    if (cur) {
+      const d = a.anims[cur.name]!, f = Math.floor((this.t - cur.at) * d.fps);
+      if (f < d.n) { def = d; frame = f; } else if (cur.name === 'fall') { def = d; frame = d.n - 1; } else delete this.anim[o.key!];
+    }
+    const hover = HOVER[id] ?? 0, figH = a.fig.base - a.fig.top, k = size / figH;
+    const lift = hover * size + (hover ? Math.sin(this.t * 2.2 + (o.phase ?? 0)) * size * 0.03 : 0);
+    const alpha = o.alpha ?? 1;
+    c.globalAlpha = alpha;
+    this.shadow(x, y, size * 0.3 * (1 - Math.min(0.4, hover * 2)));
+    const dx = x - a.fig.cx * k, dy = y - lift - a.fig.base * k;
+    c.drawImage(img, frame * cw, def.row * ch, cw, ch, dx, dy, cw * k, ch * k);
+    if ((o.hurt ?? 0) > 0) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, (o.hurt ?? 0) * 5) * alpha * 0.7; c.drawImage(img, frame * cw, def.row * ch, cw, ch, dx, dy, cw * k, ch * k); c.globalCompositeOperation = 'source-over'; }
+    c.globalAlpha = 1;
+    return true;
+  }
   private tick(key: string, table: Record<string, number>): number { const v = table[key] ?? 0; if (v > 0) table[key] = v - 1 / 60; return v; }
 
   private drawMember(s: State, m: Member, at: Pos, selected: boolean): void {
     const c = this.ctx;
     const l = this.tick(`m${m.slot}`, this.lunge), hurt = this.tick(`m${m.slot}`, this.hurt);
-    const x = at.x + (l > 0 ? Math.sin((l / 0.26) * Math.PI) * at.size * 0.55 : 0) - (hurt > 0 ? at.size * 0.05 : 0);
+    const run = this.intro > 0 ? (this.intro / 0.9) ** 2 : 0; // the party runs in when the battle opens
+    const x = at.x + (l > 0 ? Math.sin((l / 0.6) * Math.PI) * at.size * 0.5 : 0) - (hurt > 0 ? at.size * 0.05 : 0) - run * this.w * 0.5;
     if (selected) {
       c.strokeStyle = `rgba(255,226,168,${0.65 + 0.3 * Math.sin(this.t * 5)})`; c.lineWidth = 2.5; c.shadowColor = '#e9b45c'; c.shadowBlur = 10;
       c.beginPath(); c.ellipse(at.x, at.y, at.size * 0.4, at.size * 0.11, 0, 0, Math.PI * 2); c.stroke(); c.shadowBlur = 0;
@@ -329,12 +370,12 @@ export class Scene {
       c.save(); c.translate(at.x, at.y); c.scale(1, 0.3); c.translate(-at.x, -at.y); c.fillStyle = g; c.beginPath(); c.arc(at.x, at.y, at.size * 0.5, 0, Math.PI * 2); c.fill(); c.restore();
       if (Math.random() < 0.25) this.sparks.push({ x: at.x + (Math.random() - 0.5) * at.size * 0.5, y: at.y - Math.random() * at.size * 0.3, vx: 0, vy: -200 - Math.random() * 60, age: 0, life: 0.6, color: '#ffe2a8', size: 1.4 });
     }
-    this.unit(m.uid, x, at.y, at.size, { hurt, phase: m.slot * 1.7 });
+    this.unit(m.uid, x, at.y, at.size, { hurt, phase: m.slot * 1.7, key: `m${m.slot}`, loop: run > 0.02 ? 'run' : 'idle' });
   }
   private drawEnemy(s: State, e: Enemy, at: Pos, targeted: boolean): void {
     const c = this.ctx;
     const l = this.tick(`e${e.index}`, this.lunge), hurt = this.tick(`e${e.index}`, this.hurt), fade = this.tick(`e${e.index}`, this.fade);
-    const x = at.x - (l > 0 ? Math.sin((l / 0.3) * Math.PI) * at.size * 0.3 : 0) + (hurt > 0 ? at.size * 0.03 : 0);
+    const x = at.x - (l > 0 ? Math.sin((l / 0.6) * Math.PI) * at.size * 0.3 : 0) + (hurt > 0 ? at.size * 0.03 : 0);
     if (e.mode === 'ascendant') {
       const g = c.createRadialGradient(x, at.y - at.size * 0.45, at.size * 0.1, x, at.y - at.size * 0.45, at.size * 0.75);
       g.addColorStop(0, `rgba(240,118,58,${0.35 + 0.15 * Math.sin(this.t * 6)})`); g.addColorStop(1, 'rgba(240,118,58,0)');
@@ -344,7 +385,7 @@ export class Scene {
       c.save(); c.translate(x, at.y); c.scale(1, 0.28); c.rotate(this.t * 1.5); c.strokeStyle = '#ffe2a8'; c.lineWidth = 3; c.setLineDash([at.size * 0.22, at.size * 0.12]);
       c.beginPath(); c.arc(0, 0, at.size * 0.5, 0, Math.PI * 2); c.stroke(); c.restore();
     }
-    this.unit(e.id, x, at.y, at.size, { hurt, phase: e.index * 2.1, alpha: e.dead ? Math.max(0, fade / 0.7) : e.mode === 'eclipsed' ? 0.62 : 1 });
+    this.unit(e.id, x, at.y, at.size, { hurt, phase: e.index * 2.1, key: `e${e.index}`, loop: !e.dead && query.cast(s, content, e) ? 'charge' : 'idle', alpha: e.dead ? Math.max(0, Math.min(1, fade / 0.5)) : e.mode === 'eclipsed' ? 0.62 : 1 });
     if (e.dead && fade > 0 && Math.random() < 0.6) this.spark(x + (Math.random() - 0.5) * at.size * 0.6, at.y - Math.random() * at.size * 0.8, '#cfe9ff', 1, 40, -80);
   }
 }
