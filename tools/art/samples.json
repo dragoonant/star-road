@@ -66,7 +66,40 @@
       "useStyle": true,
       "prompt": "a single wiry young man of twenty standing, full figure from head to boots, three-quarter view, narrow shoulders, pale olive skin, long black hair tied high, sharp amused expression, wearing a short pale-jade feathered half-cape over light brown leather, a thick falconer's glove on his left hand, two curved knives sheathed at his hips, many small pouches on crossed belts, accent color pale jade green, isolated on a plain pale cream paper background with a wide empty margin",
       "style": "styleB"
+    },
+    {
+      "id": "ember-attacker-sprite",
+      "aspect": "1:1",
+      "seed": 5101,
+      "useStyle": true,
+      "style": "styleSprite",
+      "prompt": "a single woman fighter in a ready stance, dark brown skin, short cropped copper-red hair, stern expression, long charcoal coat with ember-orange lining, one copper shoulder plate on one shoulder, holding in both hands a glaive whose head is a small lit iron brazier, small glass lanterns at her belt, accent color copper-orange"
+    },
+    {
+      "id": "stone-defender-sprite",
+      "aspect": "1:1",
+      "seed": 5201,
+      "useStyle": true,
+      "style": "styleSprite",
+      "prompt": "a single broad heavy-set older man in a guarding stance, grey beard in one braid, tan skin, calm expression, slate-grey quilted long coat under dull iron chest plate, a tall grey stone shield with a brass compass star held in front of him, a short hammer in his other hand, a bedroll on his back, accent color ochre"
+    },
+    {
+      "id": "gale-debuffer-sprite",
+      "aspect": "1:1",
+      "seed": 5301,
+      "useStyle": true,
+      "style": "styleSprite",
+      "prompt": "a single wiry young man in a low ready stance, pale olive skin, long black hair tied in a high tail, amused expression, short pale-jade feathered half-cape over cream tunic and light brown leather belts with pouches, a brown leather glove on each hand, a curved knife in each hand, tall brown boots, accent color pale jade green"
+    },
+    {
+      "id": "jackal-enemy-sprite",
+      "aspect": "1:1",
+      "seed": 5401,
+      "useStyle": true,
+      "style": "styleSprite",
+      "prompt": "a single lean jackal-like beast made of translucent pale blue-green glass with a faint constellation of bright points and thin lines of light inside its body, snarling, crouched to spring, strict side view facing left"
     }
   ],
-  "styleB": "Japanese fantasy role-playing game character illustration, anime-style rendering with delicate refined faces and expressive eyes of natural size, elegant elongated adult proportions about eight head-heights tall, luminous watercolor washes with soft gradients and crisp fine ink linework, light airy palette of vellum cream, pale gold and soft indigo with one vivid accent color, ornate flowing layered costume with long sashes, ribbons, star-chart embroidery and polished brass astrolabe ornaments, hair and cloth lifted by a light wind, soft glowing rim light, faint paper grain, wordless and untitled"
+  "styleB": "Japanese fantasy role-playing game character illustration, anime-style rendering with delicate refined faces and expressive eyes of natural size, elegant elongated adult proportions about eight head-heights tall, luminous watercolor washes with soft gradients and crisp fine ink linework, light airy palette of vellum cream, pale gold and soft indigo with one vivid accent color, ornate flowing layered costume with long sashes, ribbons, star-chart embroidery and polished brass astrolabe ornaments, hair and cloth lifted by a light wind, soft glowing rim light, faint paper grain, wordless and untitled",
+  "styleSprite": "Japanese fantasy RPG battle sprite illustration, a compact small-proportioned figure exactly two and a half head-heights tall, the head is forty percent of the total height, large expressive eyes, small simple nose and mouth, short limbs, small hands and feet, the costume simplified to its main shapes but keeping every key item, clean thin dark outline, smooth soft-gradient anime coloring with a crisp highlight on hair and metal, bright saturated colors, strict side view facing right, feet on the ground with a small soft shadow under them, isolated on a plain flat white background with a wide empty margin, wordless and untitled"
 }

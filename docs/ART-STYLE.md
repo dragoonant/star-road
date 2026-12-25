@@ -36,7 +36,10 @@ Manifest `tools/art/samples.json`, 9 assets x 4 candidates, Flux Studio (klein),
 
 Boss and backdrop (direction A) passed the gates on all four candidates. Battle-stance side views are usable as sprite references; the brazier-staff shape varies between candidates, so props need a reference image at production time. One stone-defender-b candidate (3) shows lettering on the shield and is rejected.
 
-**Owner verdict:** pending. No production art until it is recorded here.
+**Owner verdict (2026-12-24):** "We can use style B for character pics, but make the battle sprites like" the source genre's: short-proportioned sprites. Direction B is approved for character portraits. Direction A is dropped for characters.
+
+### Sample set 2: battle sprites (2026-12-24)
+`styleSprite` in the manifest: side view facing right, about two and a half head-heights, head about forty percent of the height, clean outline, soft-gradient coloring, plain white background. Four assets (three pilgrims, one enemy), board `art/samples/board-4-battle-sprites.jpg`. Measured result: figures came out nearer three to four head-heights (the gale figure is the tallest), and the glaive and brazier split into two props on some candidates. Owner verdict on the sprites: pending.
 
 ## 5. Gates for every generated image (rule 13)
 Reject: lettering or a signature anywhere (check the corners), extra or fused limbs or weapons, eyes wider than one fifth of the face, a head larger than one seventh of the height, a second figure, a cropped head or feet, saturated colour outside the accent and the light.
