@@ -10,6 +10,8 @@ function isDebuffSkill(sk: SkillDef): boolean {
   return sk.effects.some((e) => e.type === 'status' && DEBUFFS.has(e.kind));
 }
 
+const DEFENSIVE = new Set(['defUp', 'taunt', 'atkDown', 'slow', 'blind', 'stun']);
+
 export function decide(s: State, c: Content, pIdx: number, b: Behavior): Command[] {
   const out: Command[] = [];
   const p = s.parties[pIdx];
@@ -30,7 +32,7 @@ export function decide(s: State, c: Content, pIdx: number, b: Behavior): Command
   const cancelKind = casting?.cast?.kind ?? '';
   const eclipsed = target.mode === 'eclipsed';
   const hasModes = target.modeMax > 0;
-  const saving = b.skills === 'saveForEclipsed' && hasModes && !eclipsed; // AIB-5
+  const saving = b.skills === 'saveForEclipsed' && hasModes && target.mode === 'ascendant'; // AIB-5: save only when Eclipsed is coming
 
   // Zenith stance (AIB-3, AIB-4, AIB-7)
   const held = f.filter((m) => barFull(s, m) && isReady(s, m) && !has(m.effects, 'stun'));
@@ -61,18 +63,20 @@ export function decide(s: State, c: Content, pIdx: number, b: Behavior): Command
       // A skill is worth using when any of its effects is useful now. Utility effects (heal, revive, cleanse,
       // dispel, stall) have conditions; damage, statuses, shields and bar gifts are useful unless being saved.
       let ally: number | undefined;
-      let utility = false, general = false;
+      let utility = false, general = false, defensive = false;
       for (const e of sk.effects) {
         if (e.type === 'heal') { if (b.heal && needHeal) { utility = true; ally = hurt?.slot; } } // AIB-6
         else if (e.type === 'revive') utility = utility || p.members.some((q) => q.pos === 'fallen');
         else if (e.type === 'cleanse') utility = utility || f.some((q) => q.effects.some((g) => DEBUFFS.has(g.kind)));
         else if (e.type === 'dispel') utility = utility || target.effects.some((g) => !DEBUFFS.has(g.kind) && !g.permanent);
         else if (e.type === 'stall') utility = utility || (target.pips > 0 && !target.cast);
+        else if (e.type === 'shield' || (e.type === 'status' && DEFENSIVE.has(e.kind))) defensive = true; // AIB-5: never saved
+        else if (e.type === 'status' && e.kind === 'regen') defensive = defensive || f.some((q) => q.hp < q.maxHp);
         else if (e.type !== 'hpCost') general = true;
       }
       const forCancel = (cancelKind === 'debuffs' && isDebuffSkill(sk)) || ((cancelKind === 'hits' || cancelKind === 'damage') && hasEffect(sk, 'damage')); // AIB-7
       if (general && sk.target === 'ally' && ally === undefined) ally = [...f].sort((q, r) => r.bar - q.bar).find((q) => q !== m && !barFull(s, q))?.slot;
-      const use = utility || forCancel || (general && !saving);
+      const use = utility || forCancel || defensive || (general && !saving);
       if (!use) continue;
       if (sk.kind === 'strike') { if (m.queued < 0 || isReady(s, m)) { out.push({ type: 'useSkill', slot: m.slot, skill: i }); break; } }
       else { out.push({ type: 'useSkill', slot: m.slot, skill: i, ...(ally !== undefined ? { ally } : {}) }); usedInstant = true; }

@@ -102,6 +102,7 @@ Durations are written in seconds and converted once to ticks: `ticks = round(sec
 ## 13. Enemies (ENM)
 - **ENM-1** An enemy acts when ready: a basic attack or a listed skill chosen by its data script (an ordered list of `when` conditions; first match wins), then it gains Omen pips (OMN-1).
 - **ENM-2** Enemy data: element, `maxHp`, `atk`, `def`, `spd`, pip count, mode gauge size (0 = no modes), debuff resistances, script, specials, triggers.
+- **ENM-4** A trigger may **summon** enemies. They join the same battle at the next free index with an empty action gauge, no pips and no damage history; they count for victory (END-1), for area actions and for targeting like any other enemy.
 - **ENM-3** **Triggers** fire once when HP first falls to or below a threshold: a forced special (cast starts at once, pips unchanged), a phase change (new script, element, stats multipliers), a cleanse of all its debuffs, or a mode change. Several thresholds crossed by one hit fire in order from highest to lowest.
 
 ## 14. Omens (OMN)
@@ -142,9 +143,21 @@ Durations are written in seconds and converted once to ticks: `ticks = round(sec
 - **AIB-2** An AI party decides every `ai.decisionIntervalSec` [0.5], from the state only, with no randomness.
 - **AIB-3** `chain`: members hold; the party releases when `ai.holdMinReady` [3] held members are ready (or all living front members, if fewer), or when the oldest hold has lasted `ai.holdMaxSec` [8].
 - **AIB-4** `onEclipsed`: members hold until the party's target is Eclipsed, then release; the same maximum hold applies. Against an enemy with no modes it behaves as `chain`.
-- **AIB-5** `saveForEclipsed`: buffs and strike skills with a cooldown wait for Eclipsed; healing and cleansing do not wait.
+- **AIB-5** `saveForEclipsed`: while the target is Ascendant, offensive buffs, damaging debuffs and strike skills wait for Eclipsed (in Normal mode nothing waits); healing, cleansing and defensive skills (shields, defence up, taunt, regeneration on a hurt party, and debuffs that weaken or slow the enemy) do not wait.
 - **AIB-6** Heal on: a heal is used when a front member is at or below `ai.healBelowPct` [0.5] of max HP.
 - **AIB-7** Cancel on: while an enemy is casting a special with a cancel condition, the party spends whatever advances it (held Zeniths for a Zenith condition, debuff skills for a debuff condition), ignoring the waits above.
+
+### Bot results per behavior (raid-vhal, three parties, 40 games each, seed 1, 2026-12-24)
+| Zenith order | Skill order | Win % | Avg s | Fallen per game (of 12) |
+|---|---|---|---|---|
+| chain | onCooldown | 95 | 358 | 4.5 |
+| asap | onCooldown | 85 | 329 | 5.8 |
+| onEclipsed | onCooldown | 93 | 329 | 4.1 |
+| chain | saveForEclipsed | 65 | 436 | 7.7 |
+| asap | saveForEclipsed | 53 | 376 | 9.3 |
+| onEclipsed | saveForEclipsed | 58 | 416 | 8.4 |
+
+Reading: chaining beats firing at once; saving skills for Eclipsed is still the weaker order, because the Eclipsed bonus (`mode.eclipsed.damageTakenMult`) does not repay the cooldowns left idle. Open balance question for M4. A player who sends no commands loses this raid (0 of 40).
 
 ## 20. Battle end (END)
 - **END-1** Victory: every enemy is at 0 HP.
@@ -188,7 +201,10 @@ The battle screen is designed portrait-first at 390 x 844 and fills any window (
 - RULING: R-10 | ENM-3 | A special forced by an HP trigger leaves pips and the action gauge unchanged | The forced special is extra pressure, not a replacement for the next Omen | provisional
 - RULING: R-11 | OMN-4, KO-2, RAID-3 | Stagger, swap-in and takeover delays are counted in whole ticks from the tick after the event | Keeps every stated duration exact at 20 Hz | provisional
 - RULING: R-12 | AIB-3 | An AI party never spends a strike while one of its Zenith bars is full | The strike would spend the action the Zenith needs (ACT-1) and break its own chain | provisional
-- RULING: R-13 | ENM-2 | The string-wisp summons of the raid boss's second phase are deferred to M3; the phase uses a stat change and a forced special for now | Summoned enemies need target and area rules that M3 specifies | open
+- RULING: R-13 | ENM-4 | The raid boss summons two String-Wisps at 60 percent HP; summoned enemies start with an empty gauge and must be defeated for victory | A second target forces a targeting decision mid-raid; the empty gauge gives the player a beat to react | provisional
+- RULING: R-15 | AIB-5 | Saving skills for Eclipsed never withholds defensive skills | With everything withheld the bot won 13 percent of raids against 95 percent when using skills freely; an order the player can give must not be a trap | provisional
+- RULING: R-16 | RAID-1 | The slice raid is fought by three parties of four from a roster of twelve | The owner asked for "multiple AI parties, not just a second"; four more pilgrims were added to make three full parties | provisional
+- RULING: R-17 | ENM-2 | Quest enemy attack was lowered after measuring a player who sends no commands (first quest: wiped in 39 s before, wins in 76 s after) | The bot is far better than a new player; the first quest must teach, not punish | provisional
 - RULING: R-14 | ENM-2 | Enemy HP and attack in the slice data were set by the headless bot, not by the design doc's first numbers | At the first numbers the bot won every battle with no knock-outs (no danger) | provisional
 
 ## Sources

@@ -36,7 +36,7 @@ export interface SpecialDef extends EnemySkillDef { castSec?: number; cancel?: {
 export interface ScriptEntry { when?: { everyN?: number; hpBelow?: number; noBuff?: StatusKind }; use: string }
 export interface PhaseDef { script: ScriptEntry[]; specials: string[] }
 export interface TriggerDef {
-  hpPct: number; phase?: number; special?: string; cleanse?: boolean; mode?: 'ascendant'; element?: Element; atkMult?: number;
+  hpPct: number; phase?: number; special?: string; summon?: string[]; cleanse?: boolean; mode?: 'ascendant'; element?: Element; atkMult?: number;
 }
 export interface EnemyDef {
   id: string; name: string; element: Element; hp: number; atk: number; def: number; spd: number;

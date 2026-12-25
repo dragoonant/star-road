@@ -190,6 +190,15 @@ function damageEnemy(x: Ctx, pIdx: number, e: Enemy, amount: number, src: Damage
   return dmg;
 }
 
+function makeEnemy(s: State, d: EnemyDef, id: string, gauge: number): Enemy {
+  return {
+    index: s.enemies.length, id, name: d.name, element: d.element, hp: d.hp, maxHp: d.hp, atk: d.atk, def: d.def, spd: d.spd,
+    gauge, pips: 0, maxPips: d.pips, mode: 'normal', modeGauge: 0, modeMax: d.modeGauge, modeTicks: 0,
+    cast: null, stagger: 0, effects: [], resist: { ...(d.resist ?? {}) }, phase: 0, specialIndex: 0, actions: 0, fired: [],
+    damageByParty: s.parties.map(() => 0), dead: false,
+  };
+}
+
 function fireTriggers(x: Ctx, e: Enemy): void {
   const def = x.c.enemies[e.id];
   const trig = def?.triggers ?? [];
@@ -204,6 +213,12 @@ function fireTriggers(x: Ctx, e: Enemy): void {
     emit(x, 'trigger', { enemy: e.index, hpPct: t.hpPct, phase: e.phase, checkpoint: true });
     if (t.mode && e.modeMax > 0) setMode(x, e, t.mode);
     if (t.special && def) startCast(x, e, def, t.special, true);
+    for (const id of t.summon ?? []) { // ENM-4
+      const d = x.c.enemies[id]; if (!d) continue;
+      const n = makeEnemy(x.s, d, id, 0);
+      x.s.enemies.push(n);
+      emit(x, 'summoned', { enemy: n.index, id, name: d.name, by: e.index });
+    }
   }
 }
 
@@ -665,12 +680,7 @@ export function createBattle(setup: Setup, c: Content, baseTuning: Record<string
   (enc?.enemies ?? []).forEach((id) => {
     const d = c.enemies[id];
     if (!d) return;
-    s.enemies.push({
-      index: s.enemies.length, id, name: d.name, element: d.element, hp: d.hp, maxHp: d.hp, atk: d.atk, def: d.def, spd: d.spd,
-      gauge: startGauge(), pips: 0, maxPips: d.pips, mode: 'normal', modeGauge: 0, modeMax: d.modeGauge, modeTicks: 0,
-      cast: null, stagger: 0, effects: [], resist: { ...(d.resist ?? {}) }, phase: 0, specialIndex: 0, actions: 0, fired: [],
-      damageByParty: s.parties.map(() => 0), dead: false,
-    });
+    s.enemies.push(makeEnemy(s, d, id, startGauge()));
   });
   return s;
 }

@@ -12,5 +12,8 @@ for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1280, 800]
     await page.locator('.card').first().click();
     await page.waitForTimeout(600);
     await page.screenshot({ path: `docs/status/battle-${name}.png` });
+    await startBattle(page, 'raid-vhal', 20);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `docs/status/raid-${name}.png` });
   });
 }

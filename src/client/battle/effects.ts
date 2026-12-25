@@ -23,6 +23,7 @@ export const EFFECTS: Record<string, EffectEntry> = {
   enemyAction: { fx: 'enemyLunge', sound: 'none' },
   modeChanged: { fx: 'modeBanner', sound: 'mode' },
   trigger: { fx: 'modeBanner', sound: 'mode' },
+  summoned: { fx: 'modeBanner', sound: 'omen' },
   enemyDied: { fx: 'dissolve', sound: 'down' },
   knockedOut: { fx: 'fall', sound: 'down' },
   swappedIn: { fx: 'callout', sound: 'tick' },

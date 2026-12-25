@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Rules that belong to later milestones (client, save, effects table). Remove an entry when its milestone lands.
-const DEFERRED = [/^HUD-6$/]; // raid plates: M3
+// Rules that belong to a later milestone. Empty since M3.
+const DEFERRED: RegExp[] = [];
 
 function testNames(dir: string): string {
   let out = '';

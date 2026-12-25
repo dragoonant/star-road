@@ -7,6 +7,7 @@ import { battle, charge, edit, enemy, freeze, mem, of, run, until } from './help
 const zen = (ev: GameEvent[], party = 1) => of(ev, 'zenith').filter((e) => e.party === party);
 const used = (ev: GameEvent[], party = 1) => of(ev, 'skillUsed').filter((e) => e.party === party).map((e) => e.skill);
 const MODED = enemy({ id: 'moded', modeGauge: 1e12, specials: [{ id: 'sp', name: 'S', scope: 'raid', effects: [] }] });
+const ascend = (s: State) => edit(s, (n) => { n.enemies[0]!.mode = 'ascendant'; n.enemies[0]!.modeGauge = 1e12; });
 const eclipse = (s: State) => edit(s, (n) => { n.enemies[0]!.mode = 'eclipsed'; n.enemies[0]!.modeTicks = 400; });
 function raid(behavior: Partial<Behavior> = {}, o: { enemies?: ReturnType<typeof enemy>[]; p1?: string[]; tuning?: Record<string, number> } = {}) {
   return battle({ kind: 'raid', enemies: o.enemies, tuning: o.tuning, parties: [{ members: ['ishara'] }, { members: o.p1 ?? ['aurelle', 'vesk', 'junia', 'dob'], behavior }] });
@@ -96,11 +97,14 @@ describe('AI party behavior', () => {
   });
   it('AIB-5 saveForEclipsed: buffs and strikes wait for Eclipsed; healing does not wait', () => {
     const b = raid({ skills: 'saveForEclipsed' }, { enemies: [MODED], p1: ['aurelle', 'vesk', 'maelis'] });
-    const waiting = run(b.s, b.c, 100);
+    expect(used(run(b.s, b.c, 12).ev)).toContain('aurelle.office'); // in Normal mode nothing waits
+    const waiting = run(ascend(b.s), b.c, 100);
     expect(used(waiting.ev)).toEqual([]);
     expect(used(run(eclipse(waiting.s), b.c, 12).ev)).toContain('aurelle.office');
     const hurt = edit(waiting.s, (n) => { mem(n, 1, 1).hp = 100; });
-    expect(used(run(hurt, b.c, 12).ev)).toEqual(['maelis.lowtide']);
+    expect(used(run(hurt, b.c, 12).ev)).toEqual(['maelis.lowtide', 'maelis.rain']);
+    const d = raid({ skills: 'saveForEclipsed' }, { enemies: [MODED], p1: ['oren', 'vesk'] });
+    expect(used(run(ascend(d.s), d.c, 30).ev)).toEqual(['oren.stand', 'oren.hymn']); // defensive skills are never saved
   });
   it('AIB-6 heal on: a heal is used when a front member is at or below half HP', () => {
     const go = (heal: boolean, hp: number) => {
@@ -114,7 +118,7 @@ describe('AI party behavior', () => {
   it('AIB-7 cancel on: during a cast with a cancel condition the party spends what advances it, ignoring the waits', () => {
     const casting = (kind: 'zeniths' | 'debuffs', behavior: Partial<Behavior>, p1: string[]) => {
       const b = raid(behavior, { enemies: [MODED], p1 });
-      return { b, s: edit(charge(b.s, [0], 1), (n) => { n.enemies[0]!.cast = { special: 'sp', ticksLeft: 300, total: 300, kind, need: 9, progress: 0, forced: false }; }) };
+      return { b, s: edit(ascend(charge(b.s, [0], 1)), (n) => { n.enemies[0]!.cast = { special: 'sp', ticksLeft: 300, total: 300, kind, need: 9, progress: 0, forced: false }; }) };
     };
     const z = casting('zeniths', { zenith: 'onEclipsed' }, ['vesk', 'junia']);
     expect(zen(run(z.s, z.b.c, 2).ev).length).toBe(1);

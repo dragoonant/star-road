@@ -81,6 +81,24 @@ describe('enemies', () => {
   });
 });
 
+describe('summons', () => {
+  it('ENM-4 a trigger summons enemies with an empty gauge; they are targeted, hit by area actions and needed for victory', () => {
+    const boss = enemy({ id: 'boss', hp: 4000, triggers: [{ hpPct: 0.9, summon: ['add', 'add', 'missing'] }] });
+    const b = battle({ enemies: [boss], parties: SOLO });
+    b.c.enemies['add'] = enemy({ id: 'add', name: 'Add', hp: 2000 });
+    const r = run(b.s, b.c, 80);
+    expect(of(r.ev, 'summoned').map((e) => [e.enemy, e.id, e.by])).toEqual([[1, 'add', 0], [2, 'add', 0]]);
+    expect(r.s.enemies.map((e) => [e.index, e.id, e.gauge, e.pips, e.damageByParty])).toEqual([[0, 'boss', 0, 0, [2300]], [1, 'add', 0, 0, [0]], [2, 'add', 0, 0, [0]]]);
+    const killBoss = edit(r.s, (n) => { n.enemies[0]!.hp = 1; });
+    const k = run(killBoss, b.c, 80);
+    expect(k.s.enemies[0]!.dead).toBe(true);
+    expect(k.s.over).toBe(''); // the summoned enemies still stand
+    expect(k.s.parties[0]!.target).toBe(1);
+    const end = run(edit(k.s, (n) => { n.enemies[1]!.hp = 1; n.enemies[2]!.hp = 1; }), b.c, 400);
+    expect(end.s.over).toBe('victory');
+  });
+});
+
 describe('Omens', () => {
   it('OMN-1 OMN-2 OMN-5 pips build per action; full pips start a telegraphed cast; the cast resolves and resets pips and gauge', () => {
     const b = battle({ enemies: [HITTER] });

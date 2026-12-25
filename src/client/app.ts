@@ -6,7 +6,7 @@ import { el } from './dom';
 import { describeSave, readSave, SAVE_KEY, writeSave } from './save';
 
 const DEFAULT_PARTY = ['ishara', 'maelis', 'oren', 'kestrel', 'aurelle', 'vesk'];
-const RAID_ALLIES = ['junia', 'dob'];
+const RAID_ALLIES = [['aurelle', 'vesk', 'junia', 'dob'], ['corvane', 'pell', 'hesper', 'tamsin']];
 
 export class App {
   private battle: BattleScreen | null = null;
@@ -19,7 +19,7 @@ export class App {
     return {
       encounterId, seed,
       parties: raid
-        ? [{ members: DEFAULT_PARTY.slice(0, 4), main: 'forge', subs: ['cupbearer', 'archer'] }, { members: [...DEFAULT_PARTY.slice(4), ...RAID_ALLIES], main: 'shieldbearer' }]
+        ? [{ members: DEFAULT_PARTY.slice(0, 4), main: 'forge', subs: ['cupbearer', 'archer'] }, { members: RAID_ALLIES[0]!, main: 'shieldbearer' }, { members: RAID_ALLIES[1]!, main: 'archer' }]
         : [{ members: DEFAULT_PARTY, main: 'forge', subs: ['cupbearer', 'archer', 'shieldbearer'] }],
     };
   }
@@ -49,7 +49,7 @@ export class App {
     list.append(el('h2', '', 'The Road'));
     for (const e of Object.values(content.encounters)) {
       const b = el('button', 'btn quest', '', { 'data-enc': e.id });
-      b.append(el('b', '', e.name), el('span', '', e.kind === 'raid' ? 'Raid · two parties' : e.id === 'practice' ? 'Practice' : 'Quest'));
+      b.append(el('b', '', e.name), el('span', '', e.kind === 'raid' ? 'Raid · three parties' : e.id === 'practice' ? 'Practice' : 'Quest'));
       b.addEventListener('click', () => this.start(e.id));
       list.append(b);
     }

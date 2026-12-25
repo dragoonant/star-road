@@ -15,13 +15,14 @@ const partiesArg = Number(arg('parties', '0'));
 const passive = args.includes('--passive'); // the player sends nothing: the floor a new player starts from
 const behavior: Behavior = { ...DEFAULT_BEHAVIOR, zenith: arg('zenith', 'chain') as Behavior['zenith'], skills: arg('skills', 'onCooldown') as Behavior['skills'] };
 
-const ROSTER = ['ishara', 'maelis', 'oren', 'kestrel', 'aurelle', 'vesk', 'junia', 'dob'];
+const ROSTER = ['ishara', 'maelis', 'oren', 'kestrel', 'aurelle', 'vesk', 'junia', 'dob', 'corvane', 'pell', 'hesper', 'tamsin'];
 function setupFor(encounterId: string, seed: number, nParties: number): Setup {
   if (nParties <= 1) return { encounterId, seed, parties: [{ members: ROSTER.slice(0, 6), main: 'forge', subs: ['cupbearer', 'archer', 'shieldbearer'], behavior }] };
   return { encounterId, seed, parties: [
     { members: ['ishara', 'maelis', 'oren', 'kestrel'], main: 'forge', subs: ['cupbearer', 'archer'], behavior },
     { members: ['aurelle', 'vesk', 'junia', 'dob'], main: 'shieldbearer', subs: [], behavior },
-  ] };
+    { members: ['corvane', 'pell', 'hesper', 'tamsin'], main: 'archer', subs: [], behavior },
+  ].slice(0, nParties) };
 }
 
 export function invariants(s: State, prev: State | null): string[] {
@@ -96,7 +97,7 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, '/').endsWith('tools/sim.t
   for (const id of encs) {
     const enc = content.encounters[id];
     if (!enc) { console.error(`no encounter ${id}`); process.exit(1); }
-    const n = partiesArg || (enc.kind === 'raid' ? 2 : 1);
+    const n = partiesArg || (enc.kind === 'raid' ? 3 : 1);
     let wins = 0, tSum = 0, tMin = Infinity, tMax = 0, fallen = 0, zen = 0, conj = 0, cancels = 0, specials = 0;
     for (let g = 0; g < games; g++) {
       const r = playOne(setupFor(id, seed0 + g, n));

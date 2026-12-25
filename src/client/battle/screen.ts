@@ -1,7 +1,7 @@
 // The battle screen (spec section 21): DOM zones around a canvas scene. Every number shown comes from
 // the state or query.* (ARCH-4). The DOM is built once per battle and updated in place each frame.
 import { advance, content, front, legalCommands, query, tn } from '../../engine/index';
-import type { Behavior, Command, GameEvent, Member, State } from '../../engine/index';
+import type { Behavior, Command, Enemy, GameEvent, Member, State } from '../../engine/index';
 import { el, setText, setW, toggle } from '../dom';
 import { EFFECTS } from './effects';
 import { ELEMENT_COLOR, Scene } from './scene';
@@ -116,7 +116,11 @@ export class BattleScreen {
   private build(): void {
     const s = this.state;
     this.enemyZone.append(this.clock);
-    for (const e of s.enemies) {
+    this.buildRest();
+    for (const e of s.enemies) this.addEnemyPlate(e);
+  }
+  private addEnemyPlate(e: Enemy): void {
+    {
       const root = el('button', 'enemy-plate', '', { 'data-enemy': String(e.index) });
       const head = el('div', 'row');
       const dot = el('span', 'dot'); dot.style.background = ELEMENT_COLOR[e.element];
@@ -131,6 +135,9 @@ export class BattleScreen {
       this.enemyZone.append(root);
       this.enemies.push({ root, hp, hpText, pips, mode, modeFill, modeText, cast });
     }
+  }
+  private buildRest(): void {
+    const s = this.state;
     for (let slot = 0; slot < tn(s, 'party.frontline'); slot++) {
       const root = el('div', 'card', '', { 'data-slot': String(slot), role: 'button', tabindex: '0' });
       const name = el('div', 'cname');
@@ -167,6 +174,7 @@ export class BattleScreen {
     const p = s.parties[s.controlled]!;
     const legal = new Set(legalCommands(s, s.controlled).map((c) => JSON.stringify(c)));
     const can = (c: Command): boolean => legal.has(JSON.stringify(c));
+    while (this.enemies.length < s.enemies.length) this.addEnemyPlate(s.enemies[this.enemies.length]!); // ENM-4: summoned enemies
     setText(this.clock, `${Math.ceil(query.timeLeftSec(s))}s`);
     s.enemies.forEach((e, i) => {
       const r = this.enemies[i]!;
@@ -201,7 +209,7 @@ export class BattleScreen {
     const sel = members.find((m) => m.slot === this.selected);
     const showSkills = this.sheet === 'none' && !!sel;
     this.trayHint.hidden = showSkills || this.sheet !== 'none';
-    this.trayClose.hidden = !showSkills && this.sheet === 'none';
+    this.trayClose.hidden = !showSkills && this.sheet !== 'constellations';
     this.skillBtns.forEach((b, i) => {
       b.root.hidden = !showSkills;
       if (!showSkills || !sel) return;
@@ -242,21 +250,24 @@ export class BattleScreen {
     const s = this.state, p = s.parties[s.controlled]!;
     const key = this.sheet === 'none' ? '' : this.sheet === 'constellations' ? 'c' : `b${this.sheetParty}:${JSON.stringify(s.parties[this.sheetParty]?.behavior)}`;
     if (key !== this.sheetKey) {
+      const wasBehavior = this.sheetKey.startsWith('b');
       this.sheetKey = key; this.sheetEl?.remove(); this.sheetEl = null;
+      if (wasBehavior && !this.paused && !s.over) { this.overlay.replaceChildren(); toggle(this.overlay, 'on', false); }
       if (this.sheet === 'constellations') {
         const box = el('div', 'sheet');
         p.constellations.forEach((k, i) => { if (k.id) box.append(el('button', 'btn const', '', { 'data-invoke': String(i) })); });
         this.sheetEl = box; this.trayZone.prepend(box);
       } else if (this.sheet === 'behavior') {
         const q = s.parties[this.sheetParty]!; const b = q.behavior;
-        const box = el('div', 'sheet behavior');
-        box.append(el('div', 'sheet-title', `Party ${this.sheetParty + 1} orders`));
+        const box = el('div', 'panel sheet behavior');
+        box.append(el('h2', '', `Party ${this.sheetParty + 1} orders`));
         const opt = (label: string, patch: Partial<Behavior>, on: boolean): void => { const x = el('button', `btn small${on ? ' on' : ''}`, label, { 'data-behavior': JSON.stringify(patch) }); box.append(x); };
         opt('Zenith: chain', { zenith: 'chain' }, b.zenith === 'chain'); opt('Zenith: at once', { zenith: 'asap' }, b.zenith === 'asap'); opt('Zenith: on Eclipsed', { zenith: 'onEclipsed' }, b.zenith === 'onEclipsed');
         opt('Skills: freely', { skills: 'onCooldown' }, b.skills === 'onCooldown'); opt('Skills: save', { skills: 'saveForEclipsed' }, b.skills === 'saveForEclipsed');
         opt(b.heal ? 'Heals: on' : 'Heals: off', { heal: !b.heal }, b.heal); opt(b.cancel ? 'Cancels: on' : 'Cancels: off', { cancel: !b.cancel }, b.cancel);
         opt('Target: yours', { target: 'followPlayer' }, b.target === 'followPlayer'); opt('Target: weakest', { target: 'lowestHp' }, b.target === 'lowestHp');
-        this.sheetEl = box; this.trayZone.prepend(box);
+        box.append(el('button', 'btn release ready', 'Done', { 'data-act': 'close' }));
+        this.sheetEl = box; this.overlay.replaceChildren(box); toggle(this.overlay, 'on', true);
       }
     }
     if (this.sheet === 'constellations' && this.sheetEl) {
@@ -281,7 +292,7 @@ export class BattleScreen {
     this.command({ type: 'setTarget', enemy: alive[(cur + dir + alive.length) % alive.length]! });
   }
   private useSkill(i: number): void { if (this.selected >= 0) this.command({ type: 'useSkill', slot: this.selected, skill: i }); }
-  setPaused(on: boolean): void { if (this.state.over) return; this.paused = on; if (on) this.showPause(); else this.overlay.replaceChildren(); toggle(this.overlay, 'on', on); }
+  setPaused(on: boolean): void { if (this.state.over) return; this.sheet = 'none'; this.sheetKey = ''; this.sheetEl?.remove(); this.sheetEl = null; this.paused = on; if (on) this.showPause(); else this.overlay.replaceChildren(); toggle(this.overlay, 'on', on); }
 
   private onClick(ev: MouseEvent): void {
     unlockAudio();

@@ -122,3 +122,30 @@ for (const vp of VIEWPORTS) {
     await expectClean(page);
   });
 }
+
+for (const vp of VIEWPORTS) {
+  test(`HUD-6 raid at ${vp.width}x${vp.height}: party plates show HP, held Zeniths and orders; tapping one opens its behavior sheet`, async ({ page }) => {
+    await open(page, vp);
+    await startBattle(page, 'raid-vhal', 6);
+    await expect(page.locator('.plate')).toHaveCount(3);
+    await expect(page.locator('.plate').first()).toContainText('You');
+    await expect(page.locator('.plate').nth(1)).toContainText(/Party 2 · \d held · chain/);
+    await expectClean(page);
+    await page.locator('.plate').nth(1).click();
+    await expect(page.locator('.sheet.behavior')).toContainText('Party 2 orders');
+    await expectClean(page);
+    const z = await zones(page);
+    for (const a of Object.keys(z)) for (const b of Object.keys(z)) if (a < b) {
+      const A = z[a]!, B = z[b]!;
+      expect(Math.max(Math.max(B.x - A.r, A.x - B.r), Math.max(B.y - A.b, A.y - B.b)), `${a} and ${b}`).toBeGreaterThanOrEqual(5.5);
+    }
+    await page.locator('[data-behavior]', { hasText: 'Zenith: at once' }).click();
+    await page.evaluate(() => (window as any).__starroad.advance(0.1));
+    expect(await state(page, 's.parties[1].behavior.zenith')).toBe('asap');
+    await expect(page.locator('.plate').nth(1)).toContainText('asap');
+    // summoned enemies get plates (ENM-4)
+    await page.evaluate(() => { const g = (window as any).__starroad; g.state().enemies[0].hp = Math.floor(g.state().enemies[0].maxHp * 0.6); g.advance(3); });
+    await expect(page.locator('.enemy-plate')).toHaveCount(3);
+    await expectClean(page);
+  });
+}

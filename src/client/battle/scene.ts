@@ -87,7 +87,7 @@ export class Scene {
       else if (fx === 'shake') { this.shake = 0.4; this.flash = 0.25; this.flashColor = '#d2434f'; }
       else if (fx === 'cancelBurst') this.banner = { text: 'Cancelled!', age: 0 };
       else if (fx === 'modeBanner') {
-        const text = e.type === 'modeChanged' ? `${s.enemies[e['enemy'] as number]?.name ?? ''}: ${String(e['mode'])}` : e.type === 'partyWiped' ? `Party ${(e['party'] as number) + 1} has fallen` : e.type === 'controlPassed' ? `You now lead party ${(e['party'] as number) + 1}` : 'The enemy changes';
+        const text = e.type === 'modeChanged' ? `${s.enemies[e['enemy'] as number]?.name ?? ''}: ${String(e['mode'])}` : e.type === 'partyWiped' ? `Party ${(e['party'] as number) + 1} has fallen` : e.type === 'controlPassed' ? `You now lead party ${(e['party'] as number) + 1}` : e.type === 'summoned' ? `${String(e['name'])} appears` : 'The enemy changes';
         this.banner = { text, age: 0 };
       } else if (fx === 'statusTag' && e.type === 'statusRoll' && e['landed'] === true && typeof e['enemy'] === 'number' && e['party'] === p) {
         const en = s.enemies[e['enemy']]; if (en) { const at = this.enemyPos(s, en); this.float(at.x, at.y - at.size * 1.0, String(e['kind']), '#c9a8ff', 11, 1.0); }

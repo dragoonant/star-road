@@ -107,3 +107,5 @@ kbd { font: 700 11px var(--sans); color: var(--amber); white-space: nowrap; }
 .quests { display: flex; flex-direction: column; gap: var(--gap); }
 .btn.quest { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; }
 .btn.quest b { font-family: var(--serif); font-size: 15px; } .btn.quest span { color: var(--dim); font-size: 12px; white-space: nowrap; }
+
+.panel.sheet { flex-direction: row; flex-wrap: wrap; } .panel.sheet h2 { flex: 1 1 100%; font-size: 18px; } .panel.sheet .btn { flex: 1 1 140px; }
