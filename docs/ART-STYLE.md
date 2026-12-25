@@ -1,0 +1,42 @@
+# Star-Road art style (draft 1, awaiting the owner's approval)
+
+Set once and not re-litigated after approval (arcade-kb rule 7). An original style in the broad tradition of painted anime fantasy illustration; it must not be mistaken for the inspiration named in GAME-DESIGN section 1 (rules 3, 18, 37). Prompts describe subjects in measurements and materials only (rule 23), never name an artist, a studio or a game, and never contain a character's name (a proper noun invites lettering).
+
+## 1. The style, in measurements
+| Aspect | Rule |
+|---|---|
+| Medium | Watercolor and gouache washes over fine sepia ink line; visible cold-press paper grain; edges soften into the paper at the feet and hems |
+| Line | Thin, slightly broken sepia line, heavier on the shadow side; no black outline |
+| Proportions | Adults about 7.5 head-heights; hands and feet drawn at true size; faces with small, calm features and eyes no wider than one fifth of the face |
+| Palette | Night indigo, vellum cream and lamp amber carry every picture; each character adds one accent hue taken from their element; saturation stays low except the accent and the light source |
+| Light | One warm lantern light from below one side, one cool sky light from above the other |
+| Costume language | Travel-worn layers: long coats, wraps, satchels, bedrolls; star-chart embroidery; brass astrolabe and sextant fittings; small glass lanterns; nothing pristine |
+| Element marks | Ember copper-orange, Tide teal-blue, Stone slate and ochre, Gale pale jade, Dawn gold-white, Dusk violet-black |
+| Enemies | Fallen constellations: bodies of pale star-glass and tarnished silver, joined by lines of light like a star chart, with dark sky showing through the gaps |
+| Backdrops | Night landscapes crossed by a faintly glowing road of star-glass; a torn sky; small warm camp lights for scale |
+
+## 2. Uses and formats
+| Use | Format | Facing |
+|---|---|---|
+| Character illustration (draw screen, party screen) | 2:3, full figure, plain cream ground | Three-quarter view |
+| Battle figure | 2:3, full figure, plain cream ground, keyed to alpha later | Side view facing right (party stands on the left, PLAN D-art) |
+| Boss and enemy | 16:9 or 2:3, dark ground | Facing left |
+| Backdrop | 16:9, full-bleed, wordless | |
+
+## 3. The style sentence (repeated in every prompt)
+> finished fantasy character illustration, soft watercolor and gouache washes over fine sepia ink linework, realistic adult proportions about seven and a half head-heights tall, small calm facial features, muted palette of night indigo, vellum cream and lamp amber with one accent color, travel-worn layered costume with star-chart embroidery and brass astrolabe fittings, warm lantern light from the lower left and cool sky light from the upper right, visible cold-press paper grain, wordless and untitled
+
+## 4. Sample set 1 (2026-12-24)
+Manifest `tools/art/samples.json`, 9 assets x 4 candidates, Flux Studio (klein), about 3 minutes of GPU. Sheets and boards in `art/samples/`; raw images in the ignored `art/raw/samples/`.
+
+| Direction | What it is | Result |
+|---|---|---|
+| A (`style`) | Storybook watercolor and gouache over sepia ink, about 7.5 head-heights, weathered materials | Consistent, grounded, reads as western picture-book |
+| B (`styleB`) | Japanese fantasy RPG illustration, about 8 head-heights, cleaner line, layered ornate costume, ribbons | Consistent, closer to the look the owner first asked for |
+
+Boss and backdrop (direction A) passed the gates on all four candidates. Battle-stance side views are usable as sprite references; the brazier-staff shape varies between candidates, so props need a reference image at production time. One stone-defender-b candidate (3) shows lettering on the shield and is rejected.
+
+**Owner verdict:** pending. No production art until it is recorded here.
+
+## 5. Gates for every generated image (rule 13)
+Reject: lettering or a signature anywhere (check the corners), extra or fused limbs or weapons, eyes wider than one fifth of the face, a head larger than one seventh of the height, a second figure, a cropped head or feet, saturated colour outside the accent and the light.

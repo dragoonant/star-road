@@ -1,0 +1,72 @@
+{
+  "style": "finished fantasy character illustration, soft watercolor and gouache washes over fine sepia ink linework, realistic adult proportions about seven and a half head-heights tall, small calm facial features, muted palette of night indigo, vellum cream and lamp amber with one accent color, travel-worn layered costume with star-chart embroidery and brass astrolabe fittings, warm lantern light from the lower left and cool sky light from the upper right, visible cold-press paper grain, wordless and untitled",
+  "assets": [
+    {
+      "id": "ember-attacker",
+      "aspect": "2:3",
+      "seed": 4101,
+      "useStyle": true,
+      "prompt": "a single woman in her late twenties standing, full figure from head to boots, three-quarter view, lean and long-limbed, dark brown skin, short cropped copper-red hair, stern focused expression, wearing a long charcoal travelling coat with ember-orange lining, one burnished copper shoulder plate on her left shoulder only, holding upright a glaive taller than she is whose head is a small lit iron brazier, a string of small glass lanterns at her belt, accent color copper-orange, isolated on a plain pale cream paper background with a wide empty margin"
+    },
+    {
+      "id": "stone-defender",
+      "aspect": "2:3",
+      "seed": 4201,
+      "useStyle": true,
+      "prompt": "a single broad heavy-set man in his fifties standing, full figure from head to boots, three-quarter view, shoulders twice the width of his head, grey beard in one braid, weathered tan skin, calm tired expression, wearing a slate-grey quilted long coat under riveted dull iron plates, a tall shield carved from a stone road milestone strapped to his left arm, a short mason's hammer in his right hand, a bedroll on his back, accent color ochre, isolated on a plain pale cream paper background with a wide empty margin"
+    },
+    {
+      "id": "gale-debuffer",
+      "aspect": "2:3",
+      "seed": 4301,
+      "useStyle": true,
+      "prompt": "a single wiry young man of twenty standing, full figure from head to boots, three-quarter view, narrow shoulders, pale olive skin, long black hair tied high, sharp amused expression, wearing a short pale-jade feathered half-cape over light brown leather, a thick falconer's glove on his left hand, two curved knives sheathed at his hips, many small pouches on crossed belts, accent color pale jade green, isolated on a plain pale cream paper background with a wide empty margin"
+    },
+    {
+      "id": "ember-attacker-battle",
+      "aspect": "2:3",
+      "seed": 4401,
+      "useStyle": true,
+      "prompt": "a single woman in her late twenties in a low combat stance, full figure from head to boots, strict side view facing right, lean and long-limbed, dark brown skin, short cropped copper-red hair, wearing a long charcoal travelling coat with ember-orange lining flaring behind her, one burnished copper shoulder plate, both hands levelling a glaive whose head is a small lit iron brazier trailing sparks, accent color copper-orange, isolated on a plain pale cream paper background with a wide empty margin"
+    },
+    {
+      "id": "lyre-boss",
+      "aspect": "16:9",
+      "seed": 4501,
+      "useStyle": false,
+      "prompt": "fantasy illustration in soft watercolor and gouache washes over fine sepia ink linework, a colossal fallen constellation in the shape of a broken lyre as tall as a cathedral standing on a dark moor at night, its frame made of pale star-glass and tarnished silver joined by thin lines of light like a star chart, snapped strings trailing upward as pale ribbons of light, a faceless hooded figure made of dark starry sky suspended inside the frame, dark sky visible through gaps in its body, a line of tiny warm caravan lanterns on the ground at its foot for scale, muted palette of night indigo and pale jade with lamp amber only in the lanterns, visible cold-press paper grain, wordless and untitled, full-bleed"
+    },
+    {
+      "id": "road-backdrop",
+      "aspect": "16:9",
+      "seed": 4601,
+      "useStyle": false,
+      "prompt": "fantasy landscape illustration in soft watercolor and gouache washes over fine sepia ink linework, a wide dark moor at night crossed by a straight road of faintly glowing pale star-glass running from the foreground to the horizon, a long ragged tear across the night sky with scattered stars missing from it, a small caravan camp of three canvas wagons with warm amber lanterns beside the road in the middle distance, low hills, thin mist, no people in the foreground, muted palette of night indigo and vellum cream with lamp amber only in the lanterns, visible cold-press paper grain, wordless and untitled, full-bleed"
+    },
+    {
+      "id": "ember-attacker-b",
+      "aspect": "2:3",
+      "seed": 4151,
+      "useStyle": true,
+      "prompt": "a single woman in her late twenties standing, full figure from head to boots, three-quarter view, lean and long-limbed, dark brown skin, short cropped copper-red hair, stern focused expression, wearing a long charcoal travelling coat with ember-orange lining, one burnished copper shoulder plate on her left shoulder only, holding upright a glaive taller than she is whose head is a small lit iron brazier, a string of small glass lanterns at her belt, accent color copper-orange, isolated on a plain pale cream paper background with a wide empty margin",
+      "style": "styleB"
+    },
+    {
+      "id": "stone-defender-b",
+      "aspect": "2:3",
+      "seed": 4251,
+      "useStyle": true,
+      "prompt": "a single broad heavy-set man in his fifties standing, full figure from head to boots, three-quarter view, shoulders twice the width of his head, grey beard in one braid, weathered tan skin, calm tired expression, wearing a slate-grey quilted long coat under riveted dull iron plates, a tall shield carved from a stone road milestone strapped to his left arm, a short mason's hammer in his right hand, a bedroll on his back, accent color ochre, isolated on a plain pale cream paper background with a wide empty margin",
+      "style": "styleB"
+    },
+    {
+      "id": "gale-debuffer-b",
+      "aspect": "2:3",
+      "seed": 4351,
+      "useStyle": true,
+      "prompt": "a single wiry young man of twenty standing, full figure from head to boots, three-quarter view, narrow shoulders, pale olive skin, long black hair tied high, sharp amused expression, wearing a short pale-jade feathered half-cape over light brown leather, a thick falconer's glove on his left hand, two curved knives sheathed at his hips, many small pouches on crossed belts, accent color pale jade green, isolated on a plain pale cream paper background with a wide empty margin",
+      "style": "styleB"
+    }
+  ],
+  "styleB": "Japanese fantasy role-playing game character illustration, anime-style rendering with delicate refined faces and expressive eyes of natural size, elegant elongated adult proportions about eight head-heights tall, luminous watercolor washes with soft gradients and crisp fine ink linework, light airy palette of vellum cream, pale gold and soft indigo with one vivid accent color, ornate flowing layered costume with long sashes, ribbons, star-chart embroidery and polished brass astrolabe ornaments, hair and cloth lifted by a light wind, soft glowing rim light, faint paper grain, wordless and untitled"
+}
