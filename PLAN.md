@@ -45,7 +45,7 @@ Every rule in arcade-kb `rules.md` except 30 to 33 (card games). Adapted: rule 3
 | M3 | Raid: multiple AI parties, behavior sheets, takeover, Vhal with three phases | raid playable; bot results per behavior in the spec | done | 2026-12-24 |
 | M4 | Roster of 12, Reliquary, constellations, levels and uncaps, party builder; spec `20-collection.md` | builder playable; growth sim | done | 2026-12-24 |
 | M5 | Stargazing, Stardust economy, Guiding Star, the Board, the Road and the camp | the owner's first slice is complete | done | 2026-12-24 |
-| M6 | Style bible and three sample pilgrims (runs beside M1), then sprites, portraits, audio | owner sign-off on samples; atlas through the gallery check; `sounds.html` judged by ear | | |
+| M6 | Style bible and three sample pilgrims (runs beside M1), then sprites, portraits, audio | owner sign-off on samples; atlas through the gallery check; `sounds.html` judged by ear | art done 2026-12-25; audio waits for owner | |
 
 ## 5. Out of scope for now
 Multiplayer, real-money purchases, stamina and timers, story writing beyond chapter stubs, the captain and callings (Q6), cross-party Conjunctions (R-3).

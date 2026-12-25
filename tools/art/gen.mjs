@@ -23,6 +23,10 @@ for (const a of manifest.assets) {
   const prompt = a.useStyle ? `${manifest[a.style ?? 'style']}, ${a.prompt}` : a.prompt;
   if (dry) { console.log(`${a.id}: ${prompt}\n`); continue; }
   n++;
+  // never share the GPU: wait while another generator on this machine is working
+  // the first job needs two quiet minutes (a pipeline has short gaps between its stages); later jobs need ten quiet seconds
+  const need = n === 1 ? 12 : 2;
+  for (let clear = 0, waited = 0; clear < need; waited += 10) { if (waited > 10 * 3600) { console.error('gave up: the GPU stayed busy for ten hours'); process.exit(2); } const st = await j(`${BASE}/api/status`).catch(() => null); clear = st && st.busyWith.length === 0 && st.gpu.util < 30 ? clear + 1 : 0; if (clear < need) await new Promise((r) => setTimeout(r, 10000)); }
   const t0 = Date.now();
   const { id } = await post(`${BASE}/api/jobs`, { model: 'klein', prompt, aspect: a.aspect, megapixels: 1, batch, seed: a.seed });
   let job;

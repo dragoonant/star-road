@@ -18,7 +18,9 @@ const TITLES: Record<CampView, string> = { camp: 'The Camp', road: 'The Road', b
 const short = (name: string): string => { const w = name.split(' '); return (w[0] === 'Old' || w[0] === 'Sister' ? w[1] : w[0]) ?? name; };
 const num = (n: number): string => n.toLocaleString('en-US');
 const thumb = (id: string, cls = 'thumb'): HTMLElement => { const t = el('span', cls); t.style.backgroundImage = `url(${artUrl('sprites/' + id)})`; return t; };
-const gem = (element: string, shape = 'gem'): HTMLElement => { const g = el('span', shape); g.style.setProperty('--el', ELEMENT_COLOR[element as keyof typeof ELEMENT_COLOR] ?? '#fff'); return g; };
+const portrait = (id: string, cls = 'portrait'): HTMLElement => { const t = el('span', cls); t.style.backgroundImage = `url(${artUrl('portraits/' + id)})`; return t; };
+const icon = (id: string, element: string, cls = 'icon'): HTMLElement => { const t = el('span', cls); t.style.setProperty('--el', ELEMENT_COLOR[element as keyof typeof ELEMENT_COLOR] ?? '#fff'); t.style.backgroundImage = `url(${artUrl('items/' + id)})`; return t; };
+export const gem = (element: string, shape = 'gem'): HTMLElement => { const g = el('span', shape); g.style.setProperty('--el', ELEMENT_COLOR[element as keyof typeof ELEMENT_COLOR] ?? '#fff'); return g; };
 
 export class Camp {
   readonly root = el('main', 'camp');
@@ -152,7 +154,7 @@ export class Camp {
     const feat = el('div', 'featured');
     for (const f of info.featured) {
       const card = el('div', `item r-${f.rarity}`);
-      card.append(f.kind === 'pilgrim' ? thumb(f.id, 'thumb big') : gem(this.elementOf(f.id), f.kind === 'weapon' ? 'gem big' : 'orb big'), el('b', '', f.name), el('span', 'sub', `${f.rarity} ${f.kind}${f.owned ? ' · owned' : ''}`));
+      card.append(f.kind === 'pilgrim' ? portrait(f.id, 'portrait big') : icon(f.id, this.elementOf(f.id), 'icon big'), el('b', '', f.name), el('span', 'sub', `${f.rarity} ${f.kind}${f.owned ? ' · owned' : ''}`));
       feat.append(card);
     }
     box.append(feat, el('p', 'dim', `SSR ${info.ratePct.ssr}% · SR ${info.ratePct.sr}% · R ${info.ratePct.r}%. Half of every SSR is one of these three. Ten draws always hold an SR or better.`));
@@ -173,7 +175,7 @@ export class Camp {
     const grid = el('div', 'pulls');
     results.forEach((r, i) => {
       const card = el('div', `item pull r-${r.rarity}`, '', { 'data-pull': r.id }); card.style.animationDelay = `${i * 70}ms`;
-      card.append(r.kind === 'pilgrim' ? thumb(r.id, 'thumb big') : gem(this.elementOf(r.id), r.kind === 'weapon' ? 'gem big' : 'orb big'), el('b', '', r.name), el('span', 'sub', `${r.rarity} · ${r.gained}`));
+      card.append(r.kind === 'pilgrim' ? portrait(r.id, 'portrait big') : icon(r.id, this.elementOf(r.id), 'icon big'), el('b', '', r.name), el('span', 'sub', `${r.rarity} · ${r.gained}`));
       if (r.isNew) card.append(el('span', 'new', 'New'));
       grid.append(card);
     });
@@ -226,7 +228,7 @@ export class Camp {
     const row = el('div', 'row wrap'); const chosen = [q.main, ...q.subs].filter((x) => x !== '');
     for (const id of p.constellations) {
       const k = content.constellations[id]!; const at = chosen.indexOf(id);
-      const b = el('button', `btn const${at >= 0 ? ' on' : ''}`, '', { 'data-do': `const:${id}` }); b.append(gem(k.element, 'orb'), el('b', '', k.name), el('span', 'sub', at === 0 ? 'Main' : at > 0 ? `Support ${at}` : k.rarity ?? ''));
+      const b = el('button', `btn const${at >= 0 ? ' on' : ''}`, '', { 'data-do': `const:${id}` }); b.append(icon(id, k.element), el('b', '', k.name), el('span', 'sub', at === 0 ? 'Main' : at > 0 ? `Support ${at}` : k.rarity ?? ''));
       row.append(b);
     }
     stars.append(row);
@@ -241,7 +243,7 @@ export class Camp {
     p.reliquary.forEach((uid, i) => {
       const w = uid === null ? null : M.weaponSheet(C, p, uid);
       const b = el('button', `btn relic${i === this.slot ? ' on' : ''}${w ? ` r-${w.rarity}` : ' empty'}`, '', { 'data-do': `slot:${i}`, 'data-slot': String(i) });
-      if (w) b.append(gem(w.element), el('b', '', w.name), el('span', 'sub', `Lv ${w.level} · ${w.power}`)); else b.append(el('span', 'sub', 'Empty'));
+      if (w) b.append(icon(w.id, w.element), el('b', '', w.name), el('span', 'sub', `Lv ${w.level} · ${w.power}`)); else b.append(el('span', 'sub', 'Empty'));
       slots.append(b);
     });
     grid.append(slots);
@@ -258,7 +260,7 @@ export class Camp {
     const list = el('div', 'relics');
     const spare = p.weapons.filter((x) => !p.reliquary.includes(x.uid)).map((x) => M.weaponSheet(C, p, x.uid)!).sort((a, b) => b.power - a.power);
     if (spare.length === 0) bag.append(el('p', 'dim', 'Every weapon you own is equipped. Stargazing brings more.'));
-    for (const s of spare.slice(0, 40)) { const b = el('button', `btn relic r-${s.rarity}`, '', { 'data-do': `equip:${s.uid}` }); b.append(gem(s.element), el('b', '', s.name), el('span', 'sub', `Lv ${s.level} · ${s.power}`)); list.append(b); }
+    for (const s of spare.slice(0, 40)) { const b = el('button', `btn relic r-${s.rarity}`, '', { 'data-do': `equip:${s.uid}` }); b.append(icon(s.id, s.element), el('b', '', s.name), el('span', 'sub', `Lv ${s.level} · ${s.power}`)); list.append(b); }
     bag.append(list);
     body.append(top, grid, detail, bag);
   }
@@ -279,7 +281,7 @@ export class Camp {
     const head = el('div', 'sheet-head'); const text = el('div', 'stack');
     text.append(el('h2', '', sh.name), el('p', 'dim', `${sh.rarity} · ${sh.element} ${sh.role}${sh.party >= 0 ? ` · party ${sh.party + 1}` : ''}`),
       el('p', '', `Level ${sh.level} of ${sh.cap}${sh.next ? ` · ${num(sh.xp)} / ${num(sh.next)} xp` : ' · at the cap'}`), el('p', '', `HP ${num(sh.hp)} · Attack ${num(sh.atk)}`));
-    head.append(thumb(uid, 'thumb huge'), text); box.append(head);
+    head.append(portrait(uid, 'portrait huge'), text); box.append(head);
     const skills = el('div', 'keys');
     for (const k of sh.skills) { const r = el('div', 'keyrow'); r.append(el('span', '', k.name), el('kbd', '', k.locked ? `Unlocks at uncap ${k.unlockAt}` : 'Ready')); skills.append(r); }
     const z = el('div', 'keyrow'); z.append(el('span', '', sh.zenith), el('kbd', '', 'Zenith')); skills.append(z);

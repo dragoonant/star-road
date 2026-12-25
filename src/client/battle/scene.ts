@@ -40,6 +40,7 @@ export class Scene {
   private intro = 0.9; // seconds of the party running in
   private hurt: Record<string, number> = {};
   private fade: Record<string, number> = {}; // dead enemy -> seconds of dissolve left
+  private ghosts: { uid: string; slot: number; at: number }[] = []; // knocked-out pilgrims playing their fall before the swap shows
   private flash = 0; private flashColor = '#fff';
   private dim = 0; private burst = { x: 0, y: 0, age: 9, color: '#fff' };
   private shake = 0;
@@ -117,6 +118,7 @@ export class Scene {
         this.spark(at.x, at.y - at.size * 0.4, '#8fe0a8', 6, 60, -90);
         this.float(at.x, at.y - at.size * 1.0, `+${(e['amount'] as number).toLocaleString('en-US')}`, '#8fe0a8', 17, 0.9);
       } else if (fx === 'lunge' && e['party'] === p) { this.lunge[`m${e['slot'] as number}`] = 0.6; this.play(`m${e['slot'] as number}`, 'attack'); }
+      else if (fx === 'fall' && e['party'] === p && typeof e['slot'] === 'number') { this.ghosts.push({ uid: String(e['uid']), slot: e['slot'], at: this.t }); this.anim[`g${e['slot']}`] = { name: 'fall', at: this.t }; }
       else if (fx === 'enemyLunge') { this.lunge[`e${e['enemy'] as number}`] = 0.6; this.play(`e${e['enemy'] as number}`, 'attack'); }
       else if (fx === 'callout' && e['party'] === p && typeof e['name'] === 'string') {
         const at = this.memberPos((e['slot'] as number) ?? 0);
@@ -186,7 +188,9 @@ export class Scene {
       front(q).forEach((m, i) => { const at = this.allyPos(row, i); drawables.push({ y: at.y, draw: () => this.unit(m.uid, at.x, at.y, at.size, { phase: at.x, alpha: 0.92 }) }); });
       row++;
     });
-    for (const m of members) { const at = this.memberPos(m.slot); drawables.push({ y: at.y, draw: () => this.drawMember(s, m, at, m.slot === selected) }); }
+    this.ghosts = this.ghosts.filter((g) => this.t - g.at < 1.5);
+    for (const g of this.ghosts) { const at = this.memberPos(g.slot), age = this.t - g.at; drawables.push({ y: at.y, draw: () => this.unit(g.uid, at.x, at.y, at.size, { key: `g${g.slot}`, alpha: age < 1 ? 1 : Math.max(0, 1 - (age - 1) / 0.5) }) }); }
+    for (const m of members) { if (this.ghosts.some((g) => g.slot === m.slot)) continue; const at = this.memberPos(m.slot); drawables.push({ y: at.y, draw: () => this.drawMember(s, m, at, m.slot === selected) }); }
     this.enemyRects = s.enemies.map(() => ({ x: 0, y: 0, w: 0, h: 0 }));
     for (const e of s.enemies) {
       const at = this.enemyPos(s, e);

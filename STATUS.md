@@ -2,7 +2,7 @@
 
 Rewrite this file at the end of every milestone; do not append.
 
-**As of:** 2026-12-24 | **Milestone:** M5 done (the owner's first slice) | **Next:** owner playtest, then M6 (final art, audio)
+**As of:** 2026-12-25 | **Milestone:** M6 art done (sprite animation, portraits, item art); M6 audio waits for the owner | **Next:** owner playtest and audio sign-in
 
 ## What works now
 | Area | State | Evidence |
@@ -27,9 +27,9 @@ Battle bot per encounter and per AI order: `docs/spec/10-rules.md` section 19. G
 | Gap | Note |
 |---|---|
 | No human has played it | Every difficulty number comes from bots. The Road may be too safe: in won chapters the bot loses almost nobody |
-| Art is build art | Sprites and backdrops were generated in one pass to replace letter tokens after owner feedback; no character portraits (style B) yet; weapons and constellations show as gems |
-| Sprites do not animate | One pose each: they breathe, lunge and flash, but have no attack frames |
-| Sound | Synth placeholder voices only; no music |
+| Art not yet judged by the owner | Every unit has a frame-animated sprite sheet (direction approved 2026-12-25); 12 style-B portraits, 18 weapon icons and 6 constellation pictures were generated overnight and are unreviewed. Hesper and Tamsin loop on 6 frames, the boss on 8; the practice post is a still |
+| Portraits vs sprites | Portraits and sprites were generated separately, so small costume details differ between them |
+| Sound | Synth placeholder voices only; no music. Waits for the owner to sign in to the audio service through its CLI |
 | Story | Chapter names only |
 | "Save for Eclipsed" AI order | Still weaker than "on cooldown" (spec 10, section 19) |
 | Supporting constellations in the builder | Chosen by tap order; no drag to reorder party slots |

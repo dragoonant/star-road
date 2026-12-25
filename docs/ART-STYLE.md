@@ -64,3 +64,9 @@ These sprites are build art pending the owner's verdict, not final production ar
 - `tools/art/atlas.mjs` keys the sheets into `public/art/anim/<id>.webp` and writes `src/data/anim.json` (cell size, figure box, frames and speed per animation). A test fails if a unit has no atlas.
 - In battle: the party runs in, then idles; a basic attack plays attack, a skill or Zenith plays cast, damage plays hit, an enemy readying an Omen loops its charge frames, and a defeated enemy plays defeated and fades.
 - Known gaps: idle and run are 6 to 8 frames; a second sheet (6 columns, 4 rows: run, idle) gave one pilgrim a better run and can be done per unit. Knocked-out pilgrims leave the line without playing defeated.
+
+## 7. Portraits and item art (2026-12-25)
+- Source of truth: `tools/art/portraits.json` (36 assets, two candidates each, local image studio). Picks live in `tools/art/portrait-picks.json`; `node tools/art/cards.mjs --sheets` builds `public/art/portraits/<unit>.webp` (512x768) and `public/art/items/<id>.webp` (256x256) plus contact sheets.
+- Portraits: style B, full figure on cream paper with a faint star-chart. Weapons: one object on night indigo, element-tinted. Constellations: starlight figures on a night sky.
+- Used on the draw screen, Reliquary, constellation list and pilgrim sheet. Test UIX-4 fails if any unit, weapon or constellation lacks art.
+- Known: portraits were not generated from the sprite as reference, so costume details differ slightly. Owner verdict: pending.

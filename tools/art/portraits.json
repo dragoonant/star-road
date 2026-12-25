@@ -1,0 +1,331 @@
+{
+ "portrait": "Japanese fantasy role-playing game character illustration, anime-style rendering with delicate refined faces and expressive eyes of natural size, elegant elongated adult proportions about eight head-heights tall, luminous watercolor washes with soft gradients and crisp fine ink linework, light airy palette of vellum cream, pale gold and soft indigo with one vivid accent color, ornate flowing layered costume with long sashes, ribbons, star-chart embroidery and polished brass astrolabe ornaments, hair and cloth lifted by a light wind, soft glowing rim light, faint paper grain, wordless and untitled, a single character, three-quarter length figure from the knees up, turned slightly to one side and looking toward the viewer, centered, isolated on a plain pale cream paper background with a faint star-chart of thin gold lines and circles behind the figure",
+ "weapon": "Japanese fantasy role-playing game item illustration, a single object shown whole, floating at a diagonal across the middle of the picture, anime-style painted rendering with crisp ink linework and soft gradients, polished and richly detailed, soft glowing rim light, on a plain very dark indigo background with a faint ring of tiny stars, nobody holding it, wordless and untitled",
+ "constellation": "Japanese fantasy role-playing game summon illustration, a towering spirit made of translucent starlight and deep night sky, its body traced by bright star points joined with thin glowing constellation lines, luminous painted rendering with soft gradients, on a very dark indigo starry sky with a faint star-chart of thin gold circles, centered, whole figure in view, wordless and untitled",
+ "assets": [
+  {
+   "id": "p-ishara",
+   "aspect": "2:3",
+   "seed": 8101,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a woman in her late twenties with dark brown skin and short cropped copper-red hair, a stern steady gaze, a long charcoal travelling coat with ember-orange lining and one burnished copper shoulder plate, resting on her shoulder a long pole weapon whose head is a small lit iron brazier trailing sparks, accent color copper-orange"
+  },
+  {
+   "id": "p-dob",
+   "aspect": "2:3",
+   "seed": 8102,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a cheerful stout old man, bald with a bushy white moustache and ruddy skin, round brass spectacles, a brown leather apron over a rust-red shirt with rolled sleeves and a tool belt, holding up a large glowing brass lantern that lights his face, accent color warm orange"
+  },
+  {
+   "id": "p-maelis",
+   "aspect": "2:3",
+   "seed": 8103,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a gentle young woman with light brown skin and long wavy sea-blue hair, a serene smile, a white and deep-blue layered robe with a wide sash, holding a tall silver staff topped with a hanging glass water bowl that glows pale blue, accent color aqua blue"
+  },
+  {
+   "id": "p-junia",
+   "aspect": "2:3",
+   "seed": 8104,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a fierce young woman with tan skin and short choppy teal hair with one long braid, a challenging grin, a sleeveless navy sailor jacket over white trousers with a coil of rope at the hip, a long slim harpoon spear held across her shoulders, accent color teal"
+  },
+  {
+   "id": "p-oren",
+   "aspect": "2:3",
+   "seed": 8105,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a broad heavy-set older man with tan skin and a grey beard in one braid, a calm patient expression, a slate-grey quilted long coat under a dull iron chest plate, one hand resting on the rim of a tall grey stone shield marked with a brass compass star, accent color ochre"
+  },
+  {
+   "id": "p-kestrel",
+   "aspect": "2:3",
+   "seed": 8106,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a wiry young man with pale olive skin and long black hair tied in a high tail, an amused half-smile, a short pale-jade feathered half-cape over a cream tunic with brown leather belts, spinning a curved knife in one hand, accent color pale jade green"
+  },
+  {
+   "id": "p-aurelle",
+   "aspect": "2:3",
+   "seed": 8107,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a calm woman with fair skin and a strand of blonde hair showing under a long veil, a pale gold and white habit, eyes half closed in prayer, a sun-shaped brass pendant, holding up a small golden hand bell in one hand and an open book in the other, accent color pale gold"
+  },
+  {
+   "id": "p-vesk",
+   "aspect": "2:3",
+   "seed": 8108,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a lean brooding young man with grey-pale skin and messy white hair covering one eye, a torn black hooded cloak with violet lining and bandaged forearms, a huge dark crescent scythe resting against his shoulder, accent color violet"
+  },
+  {
+   "id": "p-corvane",
+   "aspect": "2:3",
+   "seed": 8109,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a dashing man with brown skin and swept-back silver-green hair, a confident grin, a long emerald-green coat with gold trim caught by the wind, holding upright a long slender lance with a ribbon pennant, accent color emerald green"
+  },
+  {
+   "id": "p-pell",
+   "aspect": "2:3",
+   "seed": 8110,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a sturdy young woman with freckled fair skin and short curly ginger hair, a determined look, cream and pale-yellow padded armor with a short cape, a large round brass shield with a sunrise design on her arm and a short mace at her belt, accent color sunrise yellow"
+  },
+  {
+   "id": "p-hesper",
+   "aspect": "2:3",
+   "seed": 8111,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a slight teenage boy with pale skin and a dark purple bob haircut under a floppy flat cap, a sly sideways look, a long dark plum coat too big for him, carrying over his shoulder a very long thin pole with a small hooked candle snuffer at its top, accent color plum purple"
+  },
+  {
+   "id": "p-tamsin",
+   "aspect": "2:3",
+   "seed": 8112,
+   "batch": 2,
+   "useStyle": true,
+   "style": "portrait",
+   "prompt": "a muscular young woman with deep tan skin, a short brown ponytail and a headband, a wide friendly grin, a sleeveless tan work vest and heavy grey trousers, a big square stone mallet resting head-down in front of her with both hands on the handle, accent color sandstone"
+  },
+  {
+   "id": "w-ember-r",
+   "aspect": "1:1",
+   "seed": 8301,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a small folding brass knife for trimming lamp wicks, its blade glowing faintly orange, colors of glowing ember orange and copper"
+  },
+  {
+   "id": "w-ember-sr",
+   "aspect": "1:1",
+   "seed": 8302,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a long glaive whose head is a small iron brazier bowl holding a flame, colors of glowing ember orange and copper"
+  },
+  {
+   "id": "w-ember-ssr",
+   "aspect": "1:1",
+   "seed": 8303,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "an ornate two-handed sword with a blade like a bar of white-hot iron, a copper sun-dial disc as its guard, flames curling along the edge, colors of glowing ember orange and copper"
+  },
+  {
+   "id": "w-tide-r",
+   "aspect": "1:1",
+   "seed": 8304,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a plain long wooden ferry pole with a worn iron tip and a blue ribbon, colors of aqua blue and silver"
+  },
+  {
+   "id": "w-tide-sr",
+   "aspect": "1:1",
+   "seed": 8305,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a silver staff engraved with wave lines, topped with a hanging glass bowl of glowing water, colors of aqua blue and silver"
+  },
+  {
+   "id": "w-tide-ssr",
+   "aspect": "1:1",
+   "seed": 8306,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "an ornate silver trident with a crescent moon between its tines, a ribbon of water spiralling around the shaft, colors of aqua blue and silver"
+  },
+  {
+   "id": "w-stone-r",
+   "aspect": "1:1",
+   "seed": 8307,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a short iron mason chisel with a wooden handle, colors of ochre, grey stone and brass"
+  },
+  {
+   "id": "w-stone-sr",
+   "aspect": "1:1",
+   "seed": 8308,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a heavy war hammer whose head is a stack of three flat grey stones bound in brass, colors of ochre, grey stone and brass"
+  },
+  {
+   "id": "w-stone-ssr",
+   "aspect": "1:1",
+   "seed": 8309,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a huge ornate two-handed maul, its head a carved grey milestone set in brass with a compass star glowing on its face, colors of ochre, grey stone and brass"
+  },
+  {
+   "id": "w-gale-r",
+   "aspect": "1:1",
+   "seed": 8310,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a small curved knife with a white feather tied to its handle, colors of pale jade green and white"
+  },
+  {
+   "id": "w-gale-sr",
+   "aspect": "1:1",
+   "seed": 8311,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a slender pale-wood recurve bow strung with a glowing green thread, small paper kite tails tied to its tips, colors of pale jade green and white"
+  },
+  {
+   "id": "w-gale-ssr",
+   "aspect": "1:1",
+   "seed": 8312,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "an ornate long lance of pale jade and white steel with small weather-vane wings near the tip, wind curling around it, colors of pale jade green and white"
+  },
+  {
+   "id": "w-dawn-r",
+   "aspect": "1:1",
+   "seed": 8313,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a small plain golden hand bell with a wooden handle, colors of pale gold and ivory"
+  },
+  {
+   "id": "w-dawn-sr",
+   "aspect": "1:1",
+   "seed": 8314,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a golden censer on three chains, pale smoke and light rising from it, colors of pale gold and ivory"
+  },
+  {
+   "id": "w-dawn-ssr",
+   "aspect": "1:1",
+   "seed": 8315,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "an ornate golden sceptre topped with a radiant sunburst and a clear crystal, rays of light around it, colors of pale gold and ivory"
+  },
+  {
+   "id": "w-dusk-r",
+   "aspect": "1:1",
+   "seed": 8316,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a long thin black pole with a small hooked candle snuffer at its end, colors of violet and black"
+  },
+  {
+   "id": "w-dusk-sr",
+   "aspect": "1:1",
+   "seed": 8317,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "a hand sickle with a dark crescent blade edged in violet light, colors of violet and black"
+  },
+  {
+   "id": "w-dusk-ssr",
+   "aspect": "1:1",
+   "seed": 8318,
+   "batch": 2,
+   "useStyle": true,
+   "style": "weapon",
+   "prompt": "an ornate huge scythe with a black crescent blade full of tiny stars, violet mist trailing from it, colors of violet and black"
+  },
+  {
+   "id": "k-forge",
+   "aspect": "1:1",
+   "seed": 8501,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "a mighty smith raising a hammer over an anvil, glowing in glowing ember orange and copper"
+  },
+  {
+   "id": "k-shieldbearer",
+   "aspect": "1:1",
+   "seed": 8502,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "a kneeling giant holding up a great round shield, glowing in ochre, grey stone and brass"
+  },
+  {
+   "id": "k-cupbearer",
+   "aspect": "1:1",
+   "seed": 8503,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "a graceful robed figure pouring water from a tall cup, glowing in aqua blue and silver"
+  },
+  {
+   "id": "k-archer",
+   "aspect": "1:1",
+   "seed": 8504,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "an archer drawing a great bow aimed upward, glowing in pale gold and ivory"
+  },
+  {
+   "id": "k-weaver",
+   "aspect": "1:1",
+   "seed": 8505,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "a seated figure weaving threads of wind on a loom, glowing in pale jade green and white"
+  },
+  {
+   "id": "k-heron",
+   "aspect": "1:1",
+   "seed": 8506,
+   "batch": 2,
+   "useStyle": true,
+   "style": "constellation",
+   "prompt": "a great heron with spread wings standing on one leg, glowing in violet and black"
+  }
+ ]
+}

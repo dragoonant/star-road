@@ -43,3 +43,10 @@ it('HUD-2 every pilgrim and every enemy except the practice post has an animatio
     expect(animExists('public/art/anim/' + id + '.webp'), id).toBe(true);
   }
 });
+
+it('UIX-4 every pilgrim has a portrait and every weapon and constellation has an icon', () => {
+  const ids = (f: string): string[] => (JSON.parse(readFileSync('src/data/' + f, 'utf8')) as { id: string }[]).map((x) => x.id);
+  for (const id of ids('units.json')) expect(animExists('public/art/portraits/' + id + '.webp'), id).toBe(true);
+  for (const id of ids('weapons.json')) expect(animExists('public/art/items/' + id + '.webp'), id).toBe(true);
+  for (const id of ids('constellations.json')) expect(animExists('public/art/items/' + id + '.webp'), id).toBe(true);
+});
