@@ -1,0 +1,160 @@
+{
+ "pilgrim": "Japanese fantasy RPG battle sprite illustration, a very compact small-proportioned figure exactly two head-heights tall, the head alone is half of the total height and the whole body from neck to feet is the other half, the head is wider than the shoulders, very large round eyes taking a third of the face, a dot nose and a small mouth, very short arms and legs, small rounded mitten-like hands and small rounded feet, the torso is as tall as it is wide, the costume simplified to its main shapes but keeping every key item, clean thin dark outline, smooth soft-gradient anime coloring with a crisp highlight on hair and metal, bright saturated colors, strict side view facing right, full figure in frame from head to feet, isolated on a plain flat solid magenta background with a wide empty margin, no ground and no cast shadow, wordless and untitled",
+ "beast": "Japanese fantasy RPG battle monster illustration, clean thin dark outline, smooth soft-gradient anime coloring with crisp highlights, bright saturated colors, strict side view facing left, whole creature in frame, isolated on a plain flat solid magenta background with a wide empty margin, no ground and no cast shadow, wordless and untitled",
+ "assets": [
+  {
+   "id": "ishara",
+   "aspect": "1:1",
+   "seed": 6101,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single woman fighter in a ready stance, dark brown skin, short cropped copper-red hair, stern expression, long charcoal coat with ember-orange lining, one copper shoulder plate, holding in both hands one single long pole weapon whose top end is a small iron brazier bowl with a flame in it, accent color copper-orange"
+  },
+  {
+   "id": "dob",
+   "aspect": "1:1",
+   "seed": 6102,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single cheerful stout old man, bald with a bushy white moustache, ruddy skin, round brass spectacles, a brown leather apron over a rust-red shirt with rolled sleeves, a large glowing brass lantern held up in one hand and a small oil can in the other, a tool belt, accent color warm orange"
+  },
+  {
+   "id": "maelis",
+   "aspect": "1:1",
+   "seed": 6103,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single gentle young woman, light brown skin, long wavy sea-blue hair, serene smile, a white and deep-blue layered robe with a wide sash, holding a tall silver staff topped with a hanging glass water bowl that glows pale blue, accent color aqua blue"
+  },
+  {
+   "id": "junia",
+   "aspect": "1:1",
+   "seed": 6104,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single fierce young woman lunging forward, tan skin, short choppy teal hair with one long braid, a sleeveless navy sailor jacket over white trousers, a long slim harpoon spear in both hands pointed forward, rope coiled at the hip, accent color teal"
+  },
+  {
+   "id": "oren",
+   "aspect": "1:1",
+   "seed": 6105,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single broad heavy-set older man in a guarding stance, grey beard in one braid, tan skin, calm expression, slate-grey quilted long coat under a dull iron chest plate, a tall grey stone shield with a brass compass star held in front of him, a short hammer in his other hand, accent color ochre"
+  },
+  {
+   "id": "kestrel",
+   "aspect": "1:1",
+   "seed": 6106,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single wiry young man in a low ready stance, pale olive skin, long black hair tied in a high tail, amused expression, a short pale-jade feathered half-cape over a cream tunic with brown leather belts, a curved knife in each hand, tall brown boots, accent color pale jade green"
+  },
+  {
+   "id": "aurelle",
+   "aspect": "1:1",
+   "seed": 6107,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single calm woman in a pale gold and white nun-like habit with a long veil, fair skin, a strand of blonde hair showing, eyes gently closed in prayer, holding up a small golden hand bell in one hand and an open book in the other, a sun-shaped brass pendant, accent color pale gold"
+  },
+  {
+   "id": "vesk",
+   "aspect": "1:1",
+   "seed": 6108,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single lean brooding young man, grey-pale skin, messy white hair covering one eye, a torn black hooded cloak with violet lining, bandaged forearms, swinging a huge dark crescent scythe with both hands, accent color violet"
+  },
+  {
+   "id": "corvane",
+   "aspect": "1:1",
+   "seed": 6109,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single dashing man leaping forward, brown skin, swept-back silver-green hair, confident grin, a long emerald-green coat with gold trim flying behind him, thrusting a long slender lance with a ribbon pennant, accent color emerald green"
+  },
+  {
+   "id": "pell",
+   "aspect": "1:1",
+   "seed": 6110,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single sturdy young woman standing guard, freckled fair skin, short curly ginger hair, a determined look, cream and pale-yellow padded armor with a short cape, a large round brass shield with a sunrise design on one arm and a short mace in the other hand, accent color sunrise yellow"
+  },
+  {
+   "id": "hesper",
+   "aspect": "1:1",
+   "seed": 6111,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single slight teenage boy with a sly look, pale skin, dark purple bob haircut under a floppy flat cap, a long dark plum coat too big for him, carrying over his shoulder a very long thin pole with a small hooked candle snuffer at the top, accent color plum purple"
+  },
+  {
+   "id": "tamsin",
+   "aspect": "1:1",
+   "seed": 6112,
+   "batch": 2,
+   "useStyle": true,
+   "style": "pilgrim",
+   "prompt": "a single muscular young woman mid-swing, deep tan skin, a short brown ponytail and a headband, a sleeveless tan work vest and heavy grey trousers with knee pads, swinging a big square stone mallet with both hands, accent color sandstone"
+  },
+  {
+   "id": "jackal",
+   "aspect": "1:1",
+   "seed": 6201,
+   "batch": 2,
+   "useStyle": true,
+   "style": "beast",
+   "prompt": "a single lean jackal-like beast made of translucent pale blue-green glass with a faint constellation of bright points and thin lines of light inside its body, snarling, crouched to spring"
+  },
+  {
+   "id": "tortoise",
+   "aspect": "1:1",
+   "seed": 6202,
+   "batch": 2,
+   "useStyle": true,
+   "style": "beast",
+   "prompt": "a single massive tortoise whose high domed shell is a heap of dark grey rock and glowing orange-red cooling slag with cracks of molten light, thick stony legs, a heavy armoured head with small amber eyes, standing firm"
+  },
+  {
+   "id": "moth",
+   "aspect": "1:1",
+   "seed": 6203,
+   "batch": 2,
+   "useStyle": true,
+   "style": "beast",
+   "prompt": "a single large moth with wide dusky violet and black wings patterned like stained-glass windows, a soft pale furry body, long feathery antennae, a small dim lantern glow in its chest, wings spread, hovering"
+  },
+  {
+   "id": "vhal",
+   "aspect": "1:1",
+   "seed": 6204,
+   "batch": 2,
+   "useStyle": true,
+   "style": "beast",
+   "prompt": "a single towering spectral being shaped like a great broken harp, a tall curved frame of tarnished silver and pale jade with snapped strings trailing loose in the wind, a faceless hooded figure of starlight fused into the pillar of the harp, long thin arms reaching out, points of constellation light along the frame, imposing and sorrowful"
+  },
+  {
+   "id": "wisp",
+   "aspect": "1:1",
+   "seed": 6305,
+   "batch": 2,
+   "useStyle": true,
+   "style": "spirit",
+   "prompt": "a single small round ball of pale green light with two simple dark oval eyes, wrapped in a loose coil of one thin glowing string like a ball of yarn coming undone, two long string ends trailing behind it to the right, no animal and no body, floating"
+  }
+ ],
+ "spirit": "Japanese fantasy RPG battle effect sprite illustration, clean thin outline, smooth soft-gradient anime coloring with a bright glow, isolated on a plain flat solid magenta background with a wide empty margin, no ground and no cast shadow, wordless and untitled"
+}

@@ -4,7 +4,7 @@ import { advance, content, front, legalCommands, query, tn } from '../../engine/
 import type { Behavior, Command, Enemy, GameEvent, Member, State } from '../../engine/index';
 import { el, setText, setW, toggle } from '../dom';
 import { EFFECTS } from './effects';
-import { ELEMENT_COLOR, Scene } from './scene';
+import { artUrl, ELEMENT_COLOR, Scene } from './scene';
 import { isMuted, play, setMuted, unlockAudio } from './sfx';
 
 export interface BattleHost {
@@ -16,6 +16,8 @@ const STATUS_SHORT: Record<string, string> = {
   atkUp: 'ATK+', defUp: 'DEF+', atkDown: 'ATK-', defDown: 'DEF-', haste: 'HST', slow: 'SLW', critUp: 'CRT', doubleUp: 'DBL', tripleUp: 'TRP',
   burn: 'BRN', poison: 'PSN', blind: 'BLD', regen: 'RGN', shield: 'SHD', taunt: 'TNT', stun: 'STN',
 };
+/** Presentation table: the backdrop of each encounter (anything else: the road, or the sky for raids). */
+const BACKDROP: Record<string, string> = { 'quest-tortoise': 'bg/ford', 'quest-ford2': 'bg/ford' };
 export const KEY_MAP: [string, string][] = [
   ['1 2 3 4', 'Select a pilgrim'], ['Q W E', 'Its three skills'], ['R', 'Fire its Zenith now'], ['Space', 'Release held Zeniths'],
   ['H', 'Hold all / hold none'], ['Tab', 'Next target'], ['C', 'Constellations'], ['F', 'Focus on / off'], ['Esc or P', 'Pause'],
@@ -26,7 +28,7 @@ export const PAD_MAP: [string, string][] = [
 ];
 
 interface EnemyRefs { root: HTMLButtonElement; hp: HTMLElement; hpText: HTMLElement; pips: HTMLElement; mode: HTMLElement; modeFill: HTMLElement; modeText: HTMLElement; cast: HTMLElement }
-interface CardRefs { root: HTMLElement; name: HTMLElement; hp: HTMLElement; hpText: HTMLElement; atb: HTMLElement; zen: HTMLButtonElement; zenFill: HTMLElement; zenText: HTMLElement; fx: HTMLElement; uid: string }
+interface CardRefs { root: HTMLElement; name: HTMLElement; face: HTMLElement; hp: HTMLElement; hpText: HTMLElement; atb: HTMLElement; zen: HTMLButtonElement; zenFill: HTMLElement; zenText: HTMLElement; fx: HTMLElement; uid: string }
 
 export class BattleScreen {
   readonly root = el('div', 'battle');
@@ -62,6 +64,7 @@ export class BattleScreen {
     this.sceneZone.append(this.canvas);
     this.root.append(this.enemyZone, this.sceneZone, this.raidZone, this.partyZone, this.trayZone, this.cmdZone, this.overlay);
     this.scene = new Scene(this.canvas);
+    this.scene.backdrop = BACKDROP[this.state.setup.encounterId] ?? (this.state.kind === 'raid' ? 'bg/sky' : 'bg/road');
     this.build();
     this.root.addEventListener('click', (e) => this.onClick(e));
     this.canvas.addEventListener('click', (e) => this.onSceneClick(e));
@@ -140,15 +143,15 @@ export class BattleScreen {
     const s = this.state;
     for (let slot = 0; slot < tn(s, 'party.frontline'); slot++) {
       const root = el('div', 'card', '', { 'data-slot': String(slot), role: 'button', tabindex: '0' });
-      const name = el('div', 'cname');
+      const name = el('div', 'cname'); const face = el('div', 'face');
       const hpBar = el('div', 'bar hp'); const hp = el('i'); const hpText = el('span', 'bartext'); hpBar.append(hp, hpText);
       const atbBar = el('div', 'bar atb'); const atb = el('i'); atbBar.append(atb);
       const zen = el('button', 'zen', '', { 'data-hold': String(slot), 'aria-label': 'Toggle hold' });
       const zenFill = el('i'); const zenText = el('span', 'bartext'); zen.append(zenFill, zenText);
       const fx = el('div', 'fx');
-      root.append(name, hpBar, atbBar, zen, fx);
+      root.append(face, name, hpBar, atbBar, zen, fx);
       this.partyZone.append(root);
-      this.cards.push({ root, name, hp, hpText, atb, zen, zenFill, zenText, fx, uid: '' });
+      this.cards.push({ root, name, face, hp, hpText, atb, zen, zenFill, zenText, fx, uid: '' });
     }
     for (let i = 0; i < 3; i++) {
       const root = el('button', 'btn skill', '', { 'data-skill': String(i) });
@@ -196,7 +199,7 @@ export class BattleScreen {
       const m = members.find((x) => x.slot === slot);
       toggle(r.root, 'empty', !m); toggle(r.root, 'selected', slot === this.selected);
       if (!m) { setText(r.name, '—'); setW(r.hp, 0); setText(r.hpText, ''); setW(r.atb, 0); setW(r.zenFill, 0); setText(r.zenText, ''); setText(r.fx, ''); return; }
-      if (r.uid !== m.uid) { r.uid = m.uid; r.root.style.setProperty('--el', ELEMENT_COLOR[m.element]); }
+      if (r.uid !== m.uid) { r.uid = m.uid; r.root.style.setProperty('--el', ELEMENT_COLOR[m.element]); r.face.style.backgroundImage = `url(${artUrl('sprites/' + m.uid)})`; }
       setText(r.name, m.name.split(' ')[0]!);
       setW(r.hp, m.hp / m.maxHp); setText(r.hpText, String(m.hp)); toggle(r.root, 'low', m.hp / m.maxHp <= 0.3);
       setW(r.atb, m.gauge / tn(s, 'atb.gaugeMax'));

@@ -46,3 +46,13 @@ Boss and backdrop (direction A) passed the gates on all four candidates. Battle-
 
 ## 5. Gates for every generated image (rule 13)
 Reject: lettering or a signature anywhere (check the corners), extra or fused limbs or weapons, eyes wider than one fifth of the face, a head larger than one seventh of the height, a second figure, a cropped head or feet, saturated colour outside the accent and the light.
+
+## 5. Battle art in the build (2026-12-24)
+
+Owner feedback on the first battle screen: the scene looked dull, one character floated above the ground, the interface was flat, and units without art were shown as letters. Fixed in the build:
+
+- Every pilgrim (12) and every enemy (5, plus the practice post) has its own sprite in `public/art/sprites/`, generated from `tools/art/sprites.json` in the two-head-height style on a magenta ground and cut out with `tools/art/key.mjs`. A test fails if a unit has no sprite.
+- Three painted backdrops in `public/art/bg/` (road, ford, sky) from `tools/art/backdrops.json`.
+- Units stand on the ground band with soft shadows; hits spark and flash; Zeniths dim the stage; skill names ride on small ribbons.
+
+These sprites are build art pending the owner's verdict, not final production art.

@@ -1,0 +1,32 @@
+{
+ "bg": "Japanese fantasy RPG battle background painting, anime-style painted scenery with soft gradients and crisp detail, rich saturated night colors of deep indigo, teal and violet with warm amber lights, a wide flat open ground filling the lower forty percent of the picture seen from a low side-on camera at eye level, the horizon line just above the middle, the ground lit and clearly readable, empty of any people or creatures, wordless and untitled",
+ "assets": [
+  {
+   "id": "road",
+   "aspect": "16:9",
+   "seed": 7101,
+   "batch": 2,
+   "useStyle": true,
+   "style": "bg",
+   "prompt": "a pale stone pilgrim road crossing a grassy night plain, a brilliant river of stars and a great glowing crack of light across the sky, distant low hills, a few roadside lantern posts glowing amber, scattered fallen star shards glittering in the grass"
+  },
+  {
+   "id": "ford",
+   "aspect": "16:9",
+   "seed": 7102,
+   "batch": 2,
+   "useStyle": true,
+   "style": "bg",
+   "prompt": "a shallow river ford at night with flat wet stones and dark glassy water reflecting the stars, banks of black slag rock with seams of glowing orange embers, mist over the water, a huge moon low in the sky"
+  },
+  {
+   "id": "sky",
+   "aspect": "16:9",
+   "seed": 7103,
+   "batch": 2,
+   "useStyle": true,
+   "style": "bg",
+   "prompt": "a flat circular plateau of pale cracked stone high above a sea of clouds at night, broken stone pillars at the far edge, gigantic constellation figures drawn in lines of light across a violet and teal sky, loose glowing threads drifting on the wind"
+  }
+ ]
+}

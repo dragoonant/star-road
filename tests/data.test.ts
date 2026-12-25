@@ -20,3 +20,11 @@ describe('spec and data agree', () => {
     expect(Number.isInteger(1000 / raw.time.tickMs)).toBe(true);
   });
 });
+
+import { existsSync } from 'node:fs';
+import { content as artContent } from '../src/engine/index';
+it('HUD-2 every pilgrim and every enemy has its own battle sprite, and every backdrop exists', () => {
+  const missing = [...Object.keys(artContent.units), ...Object.keys(artContent.enemies)].filter((id) => !existsSync('public/art/sprites/' + id + '.webp'));
+  expect(missing).toEqual([]);
+  for (const b of ['road', 'ford', 'sky']) expect(existsSync('public/art/bg/' + b + '.webp'), b).toBe(true);
+});

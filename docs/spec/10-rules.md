@@ -171,7 +171,7 @@ Reading: chaining beats firing at once; saving skills for Eclipsed is still the 
 ## 21. Battle HUD (HUD)
 The battle screen is designed portrait-first at 390 x 844 and fills any window (rules 28, 39). Zones are layout rectangles, never sprite pixels (rule 25).
 - **HUD-1** Top to bottom in portrait: enemy strip (name, HP, mode gauge, pips, cast banner with cancel progress), battle scene, party row (one card per front member: HP, action gauge, Zenith bar, hold light, statuses), skill tray of the selected member, command bar (Release, Hold all, Constellations, Target, Pause).
-- **HUD-2** In landscape the scene takes the left of the window and the party row, tray and command bar stack on the right; nothing is letterboxed.
+- **HUD-2** In landscape the scene takes the full width under the enemy strip; below it the party row sits on the left and the tray and command bar stack on the right. Every unit in the scene is drawn as its own art standing on the ground with a shadow; a unit is never shown as a letter or a token.
 - **HUD-3** Every zone is at least `hud.minZonePx` [56] CSS pixels on each side with `hud.zoneGapPx` [6] between zones; no zone overlaps another or a readout.
 - **HUD-4** Tap a member card to select it (opens its tray and starts Focus, TIME-2); tap a skill to command it; tap the card's Zenith bar to toggle hold; tap the scene on an enemy's zone to target it.
 - **HUD-5** Keyboard: `1` to `4` select a member, `Q` `W` `E` `R` its skills, `Space` Release, `H` Hold all, `Tab` next target, `C` Constellations, `F` toggle Focus, `Escape` or `P` pause. Gamepad: bumpers select a member, face buttons its skills, right trigger Release, left trigger Hold all, d-pad target, Start pause. Both maps are shown on the pause screen (rule 27).

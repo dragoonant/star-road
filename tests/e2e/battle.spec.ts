@@ -25,7 +25,7 @@ for (const vp of VIEWPORTS) {
         await expectClean(page);
       }
     });
-    test('HUD-1 HUD-2 portrait stacks the zones top to bottom; landscape puts the scene on the left', async ({ page }) => {
+    test('HUD-1 HUD-2 portrait stacks the zones top to bottom; landscape gives the scene the full width with party left of tray and commands', async ({ page }) => {
       await open(page, vp);
       await startBattle(page);
       const z = await zones(page);
@@ -34,9 +34,10 @@ for (const vp of VIEWPORTS) {
         expect([...order].sort((a, b) => a - b)).toEqual(order);
         expect(z['scene']!.w).toBeGreaterThan(vp.width - 20);
       } else {
-        for (const n of ['party', 'tray', 'cmd']) expect(z[n]!.x).toBeGreaterThanOrEqual(z['scene']!.r);
-        expect(z['scene']!.h + z['enemy']!.h).toBeGreaterThan(vp.height - 40); // nothing letterboxed
-        expect(z['scene']!.w).toBeGreaterThan(vp.width * 0.5);
+        for (const n of ['party', 'tray', 'cmd']) expect(z[n]!.y).toBeGreaterThanOrEqual(z['scene']!.b - 1);
+        for (const n of ['tray', 'cmd']) expect(z[n]!.x).toBeGreaterThanOrEqual(z['party']!.r);
+        expect(z['scene']!.w).toBeGreaterThan(Math.min(vp.width, 1500) - 20);
+        expect(z['scene']!.h).toBeGreaterThanOrEqual(120);
       }
       const card = page.locator('.card').first();
       await expect(card.locator('.cname')).toHaveText('Ishara');
@@ -118,7 +119,7 @@ test.describe('battle controls', () => {
 for (const vp of VIEWPORTS) {
   test(`title screen is clean at ${vp.width}x${vp.height}`, async ({ page }) => {
     await open(page, vp);
-    await expect(page.locator('.btn.quest')).toHaveCount(5);
+    await expect(page.locator('.btn.quest')).toHaveCount(9);
     await expectClean(page);
   });
 }
