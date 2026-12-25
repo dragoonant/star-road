@@ -1,0 +1,59 @@
+{
+ "title": "Ishara Venn: animation draft 2 (video-derived frames)",
+ "start": "art/raw/sprites/ishara-1.png",
+ "lead": "2D anime game character animation, cel-shaded with clean dark outlines, a small woman fighter with short copper-red hair, dark brown skin, a long charcoal coat with orange lining and a copper shoulder plate, holding a long pole with a flaming iron brazier at its top.",
+ "tail": "Strict side view, the character faces right and stays in the middle of the frame at the same size, fixed locked camera, plain flat solid magenta background with nothing else in it, smooth fluid full-body motion.",
+ "clips": {
+  "idle": {
+   "seconds": 3,
+   "prompt": "She stands in place in a ready stance and breathes: her chest and shoulders rise and fall gently, her coat hem and hair sway slightly, the brazier flame flickers. Her feet do not move.",
+   "frames": 12,
+   "fps": 8,
+   "loop": true,
+   "minCycle": 30,
+   "maxCycle": 72
+  },
+  "run": {
+   "seconds": 3,
+   "start": "art/raw/anim/ishara/run-1.png",
+   "prompt": "She runs in place toward the right in a steady energetic run cycle: her legs alternate in long strides, knees lifting high, feet pushing off, her free arm pumps, her body bobs up and down with each step, her coat and hair bounce and trail behind her. She carries the pole at her hip.",
+   "frames": 12,
+   "fps": 16,
+   "loop": true,
+   "minCycle": 20,
+   "maxCycle": 50
+  },
+  "attack": {
+   "seconds": 2,
+   "prompt": "She attacks with one big swing while staying in strict side profile facing right the whole time: she lifts the pole up and back over her shoulder with both hands, then steps forward and swings the flaming brazier end down in front of her in a fast arc that leaves a bright trail of fire, and holds the low finishing pose with the brazier in front of her. Her colors, coat and face never change. She never turns toward the camera.",
+   "seed": 2025,
+   "frames": 16,
+   "fps": 16,
+   "from": 6,
+   "to": 48
+  },
+  "cast": {
+   "seconds": 3,
+   "prompt": "She casts a fire spell: she plants the pole upright on the ground, raises her free hand high as glowing orange embers swirl up around her and her coat and hair lift, the brazier flame flares into a tall pillar of fire, then she thrusts her open hand forward and a ball of fire shoots from her palm to the right, and she lowers her arm.",
+   "frames": 16,
+   "fps": 12
+  },
+  "hit": {
+   "seconds": 2,
+   "prompt": "She is struck hard from the right: her head and body snap backward, she winces with her eyes shut and staggers one step back, then catches her balance and returns to her ready stance.",
+   "frames": 10,
+   "fps": 14,
+   "from": 4
+  },
+  "fall": {
+   "seconds": 3,
+   "prompt": "She is defeated: her knees buckle, she drops to her knees, the pole slips from her hands, and she collapses forward onto the ground and lies still, the brazier flame going out.",
+   "frames": 12,
+   "fps": 10,
+   "from": 22,
+   "to": 42
+  }
+ },
+ "model": "wan5b",
+ "preset": "standard"
+}
