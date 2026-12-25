@@ -4,7 +4,19 @@ import type { State } from '../../src/engine/index';
 import * as M from '../../src/meta/index';
 import type { Profile } from '../../src/meta/index';
 
-const C = M.metaContent;
+// A fixed Road and fixed growth numbers, so retuning the game's data does not move these tests.
+const node = (id: string, name: string, encounterId: string, hp: number, atk: number, first: number, stardust: number, xp: number, glass: number, unlock?: string): M.NodeDef => ({ id, name, encounterId, scale: { hp, atk }, first, stardust, xp, glass, ...(unlock ? { unlock } : {}) });
+const C: M.MetaContent = {
+  ...M.metaContent,
+  tuning: { ...M.metaContent.tuning, 'col.statPerLevel': 0.02, 'camp.taskDust': 150 },
+  road: {
+    ...M.metaContent.road,
+    chapters: [node('ch1', 'Glass on the Road', 'quest-jackals', 1, 1, 600, 40, 120, 20), node('ch2', 'Requiem Lanterns', 'quest-moths', 1, 1, 600, 40, 150, 20), node('ch3', 'The Slag Ford', 'quest-tortoise', 1, 1, 700, 50, 180, 25), node('ch4', 'The Glass Pack', 'quest-pack', 1.2, 1.1, 700, 50, 220, 25),
+      node('ch5', 'Three Lights Out', 'quest-mixed', 1.3, 1.2, 800, 60, 260, 30), node('ch6', 'Loose Strings', 'quest-wisps', 1.6, 1.4, 800, 60, 300, 30), node('ch7', 'Two Mountains Walking', 'quest-ford2', 1.8, 1.5, 900, 70, 360, 35), node('ch8', 'The Last Mile Marker', 'quest-mixed', 2.4, 1.8, 1200, 80, 420, 40)],
+    board: [node('bd-drill', 'Lantern Drill', 'quest-jackals', 1.2, 1, 0, 30, 320, 10, 'ch2'), node('bd-glass', 'Glass Gleaning', 'quest-pack', 1.4, 1.2, 0, 30, 120, 60, 'ch3'), node('bd-dust', 'Moth Sweeping', 'quest-moths', 1.6, 1.3, 0, 90, 150, 15, 'ch5')],
+    sky: [node('sky-vhal-1', 'Vhal I', 'raid-vhal', 1, 1, 1500, 150, 500, 60, 'ch4'), node('sky-vhal-2', 'Vhal II', 'raid-vhal', 1.8, 1.4, 2000, 200, 800, 90, 'ch6'), node('sky-vhal-3', 'Vhal III', 'raid-vhal', 3, 1.9, 3000, 300, 1200, 120, 'ch8')],
+  },
+};
 const fresh = (seed = 1): Profile => M.newProfile(C, seed);
 const ok = <T extends { ok: boolean }>(r: T): Extract<T, { ok: true }> => { if (!r.ok) throw new Error((r as unknown as { reason: string }).reason); return r as Extract<T, { ok: true }>; };
 const why = (r: { ok: boolean }): string => (r.ok ? 'ok' : (r as unknown as { reason: string }).reason);

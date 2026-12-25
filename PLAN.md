@@ -43,8 +43,8 @@ Every rule in arcade-kb `rules.md` except 30 to 33 (card games). Adapted: rule 3
 | M1 | Sim: units, gauges, skills, Zenith, Conjunction, damage, statuses, enemies with Omens and modes; slice data; headless `sim` with a bot; text debug page | tests by rule id; `sim` clean on invariants; save round trip | done | 2026-12-24 |
 | M2 | First playable battle: canvas scene, HUD at 390 x 844 and desktop, Focus, save and Continue, rules 24 to 29 and 41 | one party against quest enemies, playable with a thumb, with screenshots | done | 2026-12-24 |
 | M3 | Raid: multiple AI parties, behavior sheets, takeover, Vhal with three phases | raid playable; bot results per behavior in the spec | done | 2026-12-24 |
-| M4 | Roster of 8, Reliquary, constellations, levels and uncaps, party builder; spec `20-collection.md` | builder playable; growth sim | | |
-| M5 | Stargazing, Stardust economy, Guiding Star, the Board, the Road and the camp | the owner's first slice is complete | | |
+| M4 | Roster of 12, Reliquary, constellations, levels and uncaps, party builder; spec `20-collection.md` | builder playable; growth sim | done | 2026-12-24 |
+| M5 | Stargazing, Stardust economy, Guiding Star, the Board, the Road and the camp | the owner's first slice is complete | done | 2026-12-24 |
 | M6 | Style bible and three sample pilgrims (runs beside M1), then sprites, portraits, audio | owner sign-off on samples; atlas through the gallery check; `sounds.html` judged by ear | | |
 
 ## 5. Out of scope for now

@@ -12,7 +12,7 @@ The code is `src/meta/`. It is pure: plain-JSON profile in, new profile out, no 
 ## 2. Levels and uncaps (LVL, UNC)
 - **LVL-1** A pilgrim needs `col.xpBase` [100] x its level in experience to gain a level. Experience past the level cap is dropped.
 - **LVL-2** The level cap is `col.levelBase` [20] + `col.levelPerUncap` [10] x uncap stage; the highest stage is `col.maxUncap` [3].
-- **LVL-3** Each level above 1 adds `col.statPerLevel` [0.02] of base HP and base attack.
+- **LVL-3** Each level above 1 adds `col.statPerLevel` [0.03] of base HP and base attack.
 - **UNC-1** Drawing a pilgrim already owned gives one **star** for that pilgrim. Uncap stage n costs n stars of that pilgrim.
 - **UNC-2** Uncap stage `col.skill4Uncap` [2] unlocks the pilgrim's fourth skill (SKL-6).
 
@@ -52,7 +52,7 @@ The code is `src/meta/`. It is pure: plain-JSON profile in, new profile out, no 
 
 ## 8. The camp (CAMP)
 - **CAMP-1** Each time the league count reaches a multiple of `camp.taskEveryLeagues` [3], the camp replaces its task list with `camp.taskCount` [3] different tasks drawn from the task table with `profile.rng`.
-- **CAMP-2** Tasks count Zeniths, Conjunctions and cancels by the led party, battles and raids won, and draws made. A finished task pays `camp.taskDust` [150] Stardust once.
+- **CAMP-2** Tasks count Zeniths, Conjunctions and cancels by the led party, battles and raids won, and draws made. A finished task pays `camp.taskDust` [300] Stardust once.
 
 ## 9. Invariants (MINV) - checked by `npm run growth` after every step
 - **MINV-1** Stardust, star-glass, stars and counters are never negative; levels stay within 1 and the cap; uncaps within their maximum.
@@ -65,11 +65,35 @@ The code is `src/meta/`. It is pure: plain-JSON profile in, new profile out, no 
 - **UIX-3** A battle started from a node returns to the camp with a results panel that lists what was gained (ECO-1, ECO-2, CAMP-2).
 - **UIX-4** Stargazing shows the banner, its featured items, the rates, the cost, the Guiding Star counter, and each result with its rarity and whether it was new.
 
-## 11. Rulings log
+## 11. Growth sim results (bot, 6 journeys, seed 1, 2026-12-24)
+`npm run growth -- --journeys 6 --maxBattles 70`. The bot draws ten whenever it can, uncaps, merges and levels weapons, auto-equips and auto-fills against the enemy's element before every battle.
+
+| Node | First-try win % | Tries per journey | Avg seconds | Fallen per try | Top level on arrival |
+|---|---|---|---|---|---|
+| ch1 | 100 | 1.0 | 68 | 0.0 | 1 |
+| ch2 | 100 | 1.0 | 82 | 0.0 | 3 |
+| ch3 | 100 | 1.0 | 166 | 0.0 | 4 |
+| ch4 | 100 | 1.0 | 101 | 0.0 | 5 |
+| ch5 | 100 | 1.0 | 253 | 0.0 | 6 |
+| ch6 | 100 | 1.0 | 96 | 0.0 | 9 |
+| ch7 | 83 | 1.2 | 199 | 0.0 | 10 |
+| ch8 | 83 | 1.2 | 190 | 0.0 | 13 |
+| sky-vhal-1 | 100 | 1.0 | 361 | 0.3 | 7 |
+| sky-vhal-2 | 100 | 1.0 | 369 | 1.0 | 11 |
+| sky-vhal-3 | 83 | 2.3 | 535 | 0.6 | 14 |
+
+Per journey: 13.3 battles, 31,500 Stardust from battles and tasks, 93 draws, 3.0 SSR. All six journeys finished the Road and the Sky; 0 invariant failures.
+
+What this does not show: how a person fares. The bot loses chapters 7 and 8 to the clock or a wipe one time in six, yet almost nobody falls in a won chapter, so the Road may be too safe for a careful player and too long for a careless one. The first numbers were much worse (chapter 7 never won first try, 45 draws a journey); see C-5.
+
+## 12. Rulings log
 - RULING: C-1 | REL-1 | One Reliquary serves all three parties | A grid per party triples the bookkeeping before the build puzzle has proved itself | provisional
 - RULING: C-2 | GAZ-7 | Duplicate constellations become Stardust instead of uncapping | Constellation uncaps need battle rules that do not exist yet | provisional
 - RULING: C-3 | ECO-1 | Every pilgrim in the battle gets the full experience, fallen or not | Splitting experience punishes bringing a full party and makes raids worse than quests | provisional
 - RULING: C-4 | GAZ-6 | The Guiding Star counter is kept per banner and never expires | The slice has no banner rotation or clock (ECO-3) | provisional
+
+- RULING: C-5 | ECO-1, ROAD-3, LVL-3 | Rewards roughly tripled, level growth raised to 3 percent, raid scales cut (first raid at 0.45 HP) | Growth sim: at the first numbers no journey finished in 120 battles | provisional
+- RULING: C-6 | UIX-3 | Rewards are paid when the battle ends, not when the result panel is closed | Closing the tab on the result panel must not lose a clear | provisional
 
 ## Sources
 [GAME-DESIGN.md](../GAME-DESIGN.md) sections on collection, growth and the hub; [PLAN.md](../../PLAN.md) decisions (owner, 2026-12-24): earned-currency draws, quest board and raid bosses, slice with draws and hub.

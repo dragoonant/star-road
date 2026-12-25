@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Rules that belong to a later milestone. Empty since M3.
-const DEFERRED: RegExp[] = [/^UIX-\d+$/]; // collection screens: tested with the screens
+const DEFERRED: RegExp[] = [];
 
 function testNames(dir: string): string {
   let out = '';

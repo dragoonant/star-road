@@ -13,3 +13,4 @@ export const metaContent: MetaContent = {
   road: roadJson as RoadData,
   tuning: baseTuning,
 };
+export type { MetaContent } from './meta';

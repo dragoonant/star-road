@@ -19,11 +19,11 @@ const STATUS_SHORT: Record<string, string> = {
 /** Presentation table: the backdrop of each encounter (anything else: the road, or the sky for raids). */
 const BACKDROP: Record<string, string> = { 'quest-tortoise': 'bg/ford', 'quest-ford2': 'bg/ford' };
 export const KEY_MAP: [string, string][] = [
-  ['1 2 3 4', 'Select a pilgrim'], ['Q W E', 'Its three skills'], ['R', 'Fire its Zenith now'], ['Space', 'Release held Zeniths'],
+  ['1 2 3 4', 'Select a pilgrim'], ['Q W E R', 'Its skills'], ['Z', 'Fire its Zenith now'], ['Space', 'Release held Zeniths'],
   ['H', 'Hold all / hold none'], ['Tab', 'Next target'], ['C', 'Constellations'], ['F', 'Focus on / off'], ['Esc or P', 'Pause'],
 ];
 export const PAD_MAP: [string, string][] = [
-  ['LB / RB', 'Select a pilgrim'], ['A X Y', 'Its three skills'], ['B', 'Close the tray'], ['RT', 'Release held Zeniths'],
+  ['LB / RB', 'Select a pilgrim'], ['A X Y', 'Its first three skills'], ['B', 'Close the tray'], ['RT', 'Release held Zeniths'],
   ['LT', 'Hold all / hold none'], ['D-pad left / right', 'Next target'], ['Start', 'Pause'],
 ];
 
@@ -153,7 +153,7 @@ export class BattleScreen {
       this.partyZone.append(root);
       this.cards.push({ root, name, face, hp, hpText, atb, zen, zenFill, zenText, fx, uid: '' });
     }
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       const root = el('button', 'btn skill', '', { 'data-skill': String(i) });
       const name = el('b'); const sub = el('span'); root.append(name, sub);
       this.skillBtns.push({ root, name, sub });
@@ -217,7 +217,7 @@ export class BattleScreen {
       b.root.hidden = !showSkills;
       if (!showSkills || !sel) return;
       const d = content.units[sel.uid]!.skills[i];
-      if (!d) { b.root.hidden = true; return; }
+      if (!d || i >= sel.cds.length) { b.root.hidden = true; return; } // SKL-6: locked skills are not shown
       const cd = query.cooldownSec(s, sel, i);
       setText(b.name, d.name);
       setText(b.sub, sel.queued === i ? 'queued' : cd > 0 ? `${Math.ceil(cd)}s` : d.kind === 'strike' ? 'strike' : 'ready');
@@ -294,6 +294,8 @@ export class BattleScreen {
     const cur = alive.indexOf(s.parties[s.controlled]!.target);
     this.command({ type: 'setTarget', enemy: alive[(cur + dir + alive.length) % alive.length]! });
   }
+  /** Test hook only: ends the battle now, as the sim would report it. */
+  forceEnd(result: 'victory' | 'defeat'): void { if (this.state.over) return; this.state = { ...this.state, over: result, overReason: result === 'victory' ? 'Every enemy has fallen' : 'Every party has fallen' }; this.selected = -1; this.sheet = 'none'; this.host.onOver(this.state); this.showResult(); }
   private useSkill(i: number): void { if (this.selected >= 0) this.command({ type: 'useSkill', slot: this.selected, skill: i }); }
   setPaused(on: boolean): void { if (this.state.over) return; this.sheet = 'none'; this.sheetKey = ''; this.sheetEl?.remove(); this.sheetEl = null; this.paused = on; if (on) this.showPause(); else this.overlay.replaceChildren(); toggle(this.overlay, 'on', on); }
 
@@ -333,8 +335,8 @@ export class BattleScreen {
     if (k === 'Escape' || k === 'p') { this.setPaused(!this.paused); ev.preventDefault(); return; }
     if (this.paused) return;
     if (k >= '1' && k <= '4') this.select(Number(k) - 1);
-    else if (k === 'q' || k === 'w' || k === 'e') this.useSkill('qwe'.indexOf(k));
-    else if (k === 'r') { if (this.selected >= 0) this.command({ type: 'fireZenith', slot: this.selected }); }
+    else if (k === 'q' || k === 'w' || k === 'e' || k === 'r') this.useSkill('qwer'.indexOf(k));
+    else if (k === 'z') { if (this.selected >= 0) this.command({ type: 'fireZenith', slot: this.selected }); }
     else if (k === ' ') this.command({ type: 'releaseZenith' });
     else if (k === 'h') this.toggleHoldAll();
     else if (k === 'Tab') this.nextTarget(ev.shiftKey ? -1 : 1);

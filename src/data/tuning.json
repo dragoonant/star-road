@@ -151,7 +151,7 @@
     "levelPerUncap": 10,
     "maxUncap": 3,
     "xpBase": 100,
-    "statPerLevel": 0.02,
+    "statPerLevel": 0.03,
     "skill4Uncap": 2,
     "partySlots": 3,
     "sidePartySize": 4
@@ -190,7 +190,7 @@
   "camp": {
     "taskEveryLeagues": 3,
     "taskCount": 3,
-    "taskDust": 150
+    "taskDust": 300
   },
   "prf": {
     "version": 1

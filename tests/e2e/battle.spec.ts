@@ -107,7 +107,7 @@ test.describe('battle controls', () => {
     await expectClean(page);
     expect(await page.evaluate(() => localStorage.getItem('starroad-save'))).toBeNull();
     await page.locator('.panel.result [data-act=quit]').click();
-    await expect(page.locator('.title h1')).toHaveText('Star-Road');
+    await expect(page.locator('.camp-head h1')).toHaveText('The Camp');
     await page.evaluate(() => localStorage.setItem('starroad-save', '{"game":"other"}'));
     await page.reload();
     await expect(page.locator('.continue')).toContainText('another game');
@@ -117,9 +117,10 @@ test.describe('battle controls', () => {
 });
 
 for (const vp of VIEWPORTS) {
-  test(`title screen is clean at ${vp.width}x${vp.height}`, async ({ page }) => {
+  test(`UIX-1 the camp hub is clean at ${vp.width}x${vp.height}`, async ({ page }) => {
     await open(page, vp);
-    await expect(page.locator('.btn.quest')).toHaveCount(9);
+    await expect(page.locator('.btn.tile')).toHaveCount(7);
+    await expect(page.locator('[data-coin="dust"] b')).toHaveText('3,000');
     await expectClean(page);
   });
 }

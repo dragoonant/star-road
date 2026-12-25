@@ -359,3 +359,42 @@ export function invariants(c: MetaContent, p: Profile): string[] {
   if (JSON.stringify(JSON.parse(JSON.stringify(p))) !== JSON.stringify(p)) bad.push('MINV-3 the profile does not survive a round trip');
   return bad;
 }
+
+// ---------- what the screens show (ARCH-4: the interface computes nothing) ----------
+export interface GazeInfo { costOne: number; costTen: number; canOne: boolean; canTen: boolean; ratePct: { ssr: number; sr: number; r: number }; counter: number; need: number; canClaim: boolean; featured: { id: string; kind: ItemKind; rarity: Rarity; name: string; owned: boolean }[] }
+export function gazeInfo(c: MetaContent, p: Profile, bannerId: string): GazeInfo {
+  const banner = c.road.banners.find((b) => b.id === bannerId);
+  const all = pool(c);
+  const owned = (id: string, kind: ItemKind): boolean => (kind === 'pilgrim' ? !!p.pilgrims[id] : kind === 'weapon' ? p.weapons.some((w) => w.id === id) : p.constellations.includes(id));
+  const ssr = t(c, 'gaz.rate.ssr'), sr = t(c, 'gaz.rate.sr');
+  const counter = p.guiding[bannerId] ?? 0, need = t(c, 'gaz.guidingStar');
+  return {
+    costOne: t(c, 'gaz.costOne'), costTen: t(c, 'gaz.costTen'), canOne: p.stardust >= t(c, 'gaz.costOne'), canTen: p.stardust >= t(c, 'gaz.costTen'),
+    ratePct: { ssr: Math.round(ssr * 100), sr: Math.round(sr * 100), r: Math.round((1 - ssr - sr) * 100) }, counter, need, canClaim: counter >= need,
+    featured: (banner?.featured ?? []).map((id) => all.find((x) => x.id === id)).filter((x): x is PoolItem => !!x).map((x) => ({ ...x, owned: owned(x.id, x.kind) })),
+  };
+}
+export interface PilgrimSheet { uid: string; name: string; element: Element; role: string; rarity: Rarity; level: number; cap: number; xp: number; next: number; uncap: number; maxUncap: number; stars: number; uncapCost: number; canUncap: boolean; hp: number; atk: number; party: number; skills: { name: string; locked: boolean; unlockAt: number }[]; zenith: string }
+export function pilgrimSheet(c: MetaContent, p: Profile, uid: string): PilgrimSheet {
+  const d = c.battle.units[uid]!; const o = p.pilgrims[uid] ?? { level: 1, xp: 0, uncap: 0, stars: 0 };
+  const party = p.parties.findIndex((q) => q.members.includes(uid));
+  const s = stats(c, p, Math.max(0, party), uid);
+  const cap = levelCap(c, o.uncap), cost = o.uncap + 1, max = t(c, 'col.maxUncap');
+  return {
+    uid, name: d.name, element: d.element, role: d.role, rarity: d.rarity, level: o.level, cap, xp: o.xp, next: o.level >= cap ? 0 : xpToNext(c, o.level),
+    uncap: o.uncap, maxUncap: max, stars: o.stars, uncapCost: cost, canUncap: o.uncap < max && o.stars >= cost,
+    hp: Math.round(d.hp * s.hp), atk: Math.round(d.atk * s.atk), party,
+    skills: d.skills.map((k, i) => ({ name: k.name, locked: i >= s.skills, unlockAt: t(c, 'col.skill4Uncap') })), zenith: d.zenith.name,
+  };
+}
+export interface WeaponSheet { uid: number; id: string; name: string; element: Element; rarity: Rarity; level: number; cap: number; uncap: number; power: number; cost: number; canLevel: boolean; copies: number; canMerge: boolean; slot: number; skill: string }
+export function weaponSheet(c: MetaContent, p: Profile, uid: number): WeaponSheet | null {
+  const w = p.weapons.find((x) => x.uid === uid); if (!w) return null;
+  const d = c.weapons[w.id]!; const cap = weaponLevelCap(c, w), cost = weaponLevelCost(c, w), copies = mergeable(p, uid).length;
+  return {
+    uid, id: w.id, name: d.name, element: d.element, rarity: d.rarity, level: w.level, cap, uncap: w.uncap, power: Math.round(weaponPower(c, w)), cost,
+    canLevel: w.level < cap && p.glass >= cost, copies, canMerge: copies > 0 && w.uncap < t(c, 'rel.weaponMaxUncap'), slot: p.reliquary.indexOf(uid),
+    skill: `${d.skill.bracket} · ${d.element} ${d.skill.stat === 'atk' ? 'attack' : 'HP'} +${Math.round(d.skill.mag * 100)}%`,
+  };
+}
+export function totalPower(c: MetaContent, p: Profile): number { return Math.round(equipped(p).reduce((a, w) => a + weaponPower(c, w), 0)); }

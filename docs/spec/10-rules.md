@@ -174,7 +174,7 @@ The battle screen is designed portrait-first at 390 x 844 and fills any window (
 - **HUD-2** In landscape the scene takes the full width under the enemy strip; below it the party row sits on the left and the tray and command bar stack on the right. Every unit in the scene is drawn as its own art standing on the ground with a shadow; a unit is never shown as a letter or a token.
 - **HUD-3** Every zone is at least `hud.minZonePx` [56] CSS pixels on each side with `hud.zoneGapPx` [6] between zones; no zone overlaps another or a readout.
 - **HUD-4** Tap a member card to select it (opens its tray and starts Focus, TIME-2); tap a skill to command it; tap the card's Zenith bar to toggle hold; tap the scene on an enemy's zone to target it.
-- **HUD-5** Keyboard: `1` to `4` select a member, `Q` `W` `E` `R` its skills, `Space` Release, `H` Hold all, `Tab` next target, `C` Constellations, `F` toggle Focus, `Escape` or `P` pause. Gamepad: bumpers select a member, face buttons its skills, right trigger Release, left trigger Hold all, d-pad target, Start pause. Both maps are shown on the pause screen (rule 27).
+- **HUD-5** Keyboard: `1` to `4` select a member, `Q` `W` `E` `R` its skills, `Z` fire its Zenith now, `Space` Release, `H` Hold all, `Tab` next target, `C` Constellations, `F` toggle Focus, `Escape` or `P` pause. Gamepad: bumpers select a member, face buttons its skills, right trigger Release, left trigger Hold all, d-pad target, Start pause. Both maps are shown on the pause screen (rule 27).
 - **HUD-6** Raid: a strip of small party plates (HP sum, held-Zenith count, behavior icon) for the AI parties; tapping one opens its behavior sheet.
 
 ## 22. Save (SAV)

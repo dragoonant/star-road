@@ -13,9 +13,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:data": "tsx tools/validate-data.ts",
-    "gate": "npm run typecheck && npm test && npm run validate:data && npm run sim -- --games 20 && npm run build",
+    "gate": "npm run typecheck && npm test && npm run validate:data && npm run sim -- --games 20 && npm run growth -- --journeys 2 --maxBattles 40 && npm run build",
     "sim": "tsx tools/sim.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "growth": "tsx tools/growth.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
