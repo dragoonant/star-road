@@ -98,8 +98,33 @@
       "useStyle": true,
       "style": "styleSprite",
       "prompt": "a single lean jackal-like beast made of translucent pale blue-green glass with a faint constellation of bright points and thin lines of light inside its body, snarling, crouched to spring, strict side view facing left"
+    },
+    {
+      "id": "ember-attacker-sprite-v2",
+      "aspect": "1:1",
+      "seed": 5151,
+      "useStyle": true,
+      "style": "styleSprite2",
+      "prompt": "a single woman fighter in a ready stance, dark brown skin, short cropped copper-red hair, stern expression, long charcoal coat with ember-orange lining, one copper shoulder plate on one shoulder, holding in both hands one single long pole weapon whose top end is a small iron brazier bowl with a flame in it, small glass lanterns at her belt, accent color copper-orange"
+    },
+    {
+      "id": "stone-defender-sprite-v2",
+      "aspect": "1:1",
+      "seed": 5251,
+      "useStyle": true,
+      "style": "styleSprite2",
+      "prompt": "a single broad heavy-set older man in a guarding stance, grey beard in one braid, tan skin, calm expression, slate-grey quilted long coat under dull iron chest plate, a tall grey stone shield with a brass compass star held in front of him, a short hammer in his other hand, a bedroll on his back, accent color ochre"
+    },
+    {
+      "id": "gale-debuffer-sprite-v2",
+      "aspect": "1:1",
+      "seed": 5351,
+      "useStyle": true,
+      "style": "styleSprite2",
+      "prompt": "a single wiry young man in a low ready stance, pale olive skin, long black hair tied in a high tail, amused expression, short pale-jade feathered half-cape over cream tunic and light brown leather belts with pouches, a brown leather glove on each hand, a curved knife in each hand, tall brown boots, accent color pale jade green"
     }
   ],
   "styleB": "Japanese fantasy role-playing game character illustration, anime-style rendering with delicate refined faces and expressive eyes of natural size, elegant elongated adult proportions about eight head-heights tall, luminous watercolor washes with soft gradients and crisp fine ink linework, light airy palette of vellum cream, pale gold and soft indigo with one vivid accent color, ornate flowing layered costume with long sashes, ribbons, star-chart embroidery and polished brass astrolabe ornaments, hair and cloth lifted by a light wind, soft glowing rim light, faint paper grain, wordless and untitled",
-  "styleSprite": "Japanese fantasy RPG battle sprite illustration, a compact small-proportioned figure exactly two and a half head-heights tall, the head is forty percent of the total height, large expressive eyes, small simple nose and mouth, short limbs, small hands and feet, the costume simplified to its main shapes but keeping every key item, clean thin dark outline, smooth soft-gradient anime coloring with a crisp highlight on hair and metal, bright saturated colors, strict side view facing right, feet on the ground with a small soft shadow under them, isolated on a plain flat white background with a wide empty margin, wordless and untitled"
+  "styleSprite": "Japanese fantasy RPG battle sprite illustration, a compact small-proportioned figure exactly two and a half head-heights tall, the head is forty percent of the total height, large expressive eyes, small simple nose and mouth, short limbs, small hands and feet, the costume simplified to its main shapes but keeping every key item, clean thin dark outline, smooth soft-gradient anime coloring with a crisp highlight on hair and metal, bright saturated colors, strict side view facing right, feet on the ground with a small soft shadow under them, isolated on a plain flat white background with a wide empty margin, wordless and untitled",
+  "styleSprite2": "Japanese fantasy RPG battle sprite illustration, a very compact small-proportioned figure exactly two head-heights tall, the head alone is half of the total height and the whole body from neck to feet is the other half, the head is wider than the shoulders, very large round eyes taking a third of the face, a dot nose and a small mouth, very short arms and legs, small rounded mitten-like hands and small rounded feet, the torso is as tall as it is wide, the costume simplified to its main shapes but keeping every key item, clean thin dark outline, smooth soft-gradient anime coloring with a crisp highlight on hair and metal, bright saturated colors, strict side view facing right, feet on the ground with a small soft shadow under them, isolated on a plain flat white background with a wide empty margin, wordless and untitled"
 }

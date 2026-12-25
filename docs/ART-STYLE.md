@@ -39,7 +39,10 @@ Boss and backdrop (direction A) passed the gates on all four candidates. Battle-
 **Owner verdict (2026-12-24):** "We can use style B for character pics, but make the battle sprites like" the source genre's: short-proportioned sprites. Direction B is approved for character portraits. Direction A is dropped for characters.
 
 ### Sample set 2: battle sprites (2026-12-24)
-`styleSprite` in the manifest: side view facing right, about two and a half head-heights, head about forty percent of the height, clean outline, soft-gradient coloring, plain white background. Four assets (three pilgrims, one enemy), board `art/samples/board-4-battle-sprites.jpg`. Measured result: figures came out nearer three to four head-heights (the gale figure is the tallest), and the glaive and brazier split into two props on some candidates. Owner verdict on the sprites: pending.
+`styleSprite` in the manifest: side view facing right, about two and a half head-heights, head about forty percent of the height, clean outline, soft-gradient coloring, plain white background. Four assets (three pilgrims, one enemy), board `art/samples/board-4-battle-sprites.jpg`. Measured result: figures came out nearer three to four head-heights (the gale figure is the tallest), and the glaive and brazier split into two props on some candidates. Owner verdict (2026-12-24): "make the sprites shorter with bigger heads".
+
+### Sample set 3: shorter battle sprites (2026-12-24)
+`styleSprite2`: two head-heights asked for, head half of the height and wider than the shoulders. Sheet `art/samples/sheet-sprites-v2.jpg`. Measured result: about two and a half to three head-heights; the pole weapon is now one prop on three of four candidates. Owner verdict: pending.
 
 ## 5. Gates for every generated image (rule 13)
 Reject: lettering or a signature anywhere (check the corners), extra or fused limbs or weapons, eyes wider than one fifth of the face, a head larger than one seventh of the height, a second figure, a cropped head or feet, saturated colour outside the accent and the light.
